@@ -87,6 +87,9 @@ Raw photos are not kept in the repo; the owner deleted them after processing.
   Everything else is 2-day (₹4,500 per person).
 - Card title format matches the totes: `Art form · Level`. Book message: `Hey, I'd like to book the <Title> workshop`.
 - The card descriptions were drafted by Claude; the owner may rewrite them.
+- Below the grid, a "Corporate workshops" callout (`<aside class="corporate">`, with a red offset shadow to set it
+  apart) links to WhatsApp with `Hey, I'd like to know about corporate workshops and pricing`. It has no price:
+  corporate pricing is on request. Its copy was drafted by Claude.
 - Testimonials come from a feedback form export, `testimonials.csv` (gitignored: it has phone numbers; deleted
   after use, so ask the owner for a fresh export). Only use people who answered "Yes, with my name". Put new raw photos in `workshop-images/` (gitignored) while processing.
 - Photo strip: a scroll-snap row on phones, a 4×2 grid from 720px. Keep it to 8 photos, each of a
