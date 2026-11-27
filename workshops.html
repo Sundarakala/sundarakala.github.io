@@ -87,19 +87,45 @@
   .section-sub { font-size: 16px; line-height: 1.6; color: var(--muted); font-style: italic; margin: 8px auto 0; max-width: 520px; }
   .section-head .divider { margin: 18px auto 0; }
 
-  /* Workshop cards */
+  /* Workshop cards: one card per art form, with its levels listed inside.
+     Phones: everything stacks. From 720px: the art form intro on the left, the levels on the right. */
   .grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin: clamp(28px, 4vw, 40px) 0 0; }
-  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
-  .workshop { display: flex; flex-direction: column; background: var(--card); border: 1.5px solid var(--ink); padding: 22px 20px 20px; }
-  .workshop h3 { font: 600 clamp(20px, 2.6vw, 23px)/1.25 'Spectral', serif; margin: 0; }
-  .workshop h3 .sep { color: var(--red); }
-  .workshop h3 .level { font-weight: 400; color: var(--body); }
-  .desc { font-size: 16px; line-height: 1.65; color: var(--body); margin: 10px 0 0; flex: 1; }
-  .details { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px dashed rgba(26, 19, 16, .35); }
+  .workshop { background: var(--card); border: 1.5px solid var(--ink); padding: 22px 20px 8px; }
+  .workshop h3 { font: 600 clamp(22px, 3vw, 26px)/1.2 'Spectral', serif; margin: 0; }
+  .workshop-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .workshop-intro .divider { width: 40px; margin: 14px 0 0; }
+  .desc { font-size: 16px; line-height: 1.65; color: var(--body); margin: 14px 0 0; }
+  .levels { list-style: none; margin: 18px 0 0; padding: 0; }
+  .levels li { padding: 16px 0; border-top: 1px dashed rgba(26, 19, 16, .35); }
+  .level-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; }
+  .levels h4 { font: 600 18px/1.3 'Spectral', serif; margin: 0; }
+  .level-desc { font-size: 15px; line-height: 1.6; color: var(--body); margin: 6px 0 0; }
+  .level-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 12px 0 0; }
   .length { font: 500 14px/1.4 'Spectral', serif; color: var(--ink); }
   .length b { font-weight: 600; }
   .price { font: 600 17px/1.3 'Spectral', serif; color: var(--red); white-space: nowrap; }
   .price small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .levels h4 .sep { color: var(--red); }
+  .levels h4 .sub { font-weight: 400; font-style: italic; color: var(--body); }
+  .levels .book { margin: 0; padding: 9px 16px; font-size: 13px; }
+
+  /* Featured card (most popular), like a SaaS pricing page: red border, red offset shadow and a badge on the top edge */
+  .workshop.featured { position: relative; border: 2px solid var(--red); box-shadow: 6px 6px 0 var(--red); margin-top: 12px; padding-top: 30px; }
+  .badge {
+    position: absolute; top: 0; left: 20px; transform: translateY(-50%);
+    padding: 6px 14px; border-radius: 999px; background: var(--red); color: var(--cream);
+    font: 600 11px/1 'Spectral', serif; letter-spacing: .22em; text-transform: uppercase;
+  }
+  .featured .levels .book { background: var(--red); border-color: var(--red); color: var(--cream); }
+  .featured .levels .book:hover { background: var(--red-dark); border-color: var(--red-dark); }
+  @media (min-width: 720px) {
+    .workshop { display: grid; grid-template-columns: 2fr 3fr; gap: 36px; padding: 28px 30px 12px; }
+    .workshop.featured { padding-top: 34px; }
+    .badge { left: 30px; }
+    .workshop-intro { padding-bottom: 18px; }
+    .levels { margin: 0; }
+    .levels li:first-child { border-top: 0; padding-top: 2px; }
+  }
   .book {
     display: flex; align-items: center; justify-content: center; gap: 9px;
     margin: 16px 0 0; padding: 12px 18px; border-radius: 999px;
@@ -110,15 +136,17 @@
   .book:hover { background: var(--red); border-color: var(--red); color: var(--cream); }
   .book:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
-  /* Corporate callout */
+  /* Corporate callout: inverted to a deep Sundarakala maroon (cream text) so it reads as separate from the workshop cards */
   .corporate {
-    margin: clamp(28px, 4vw, 40px) 0 0; padding: 24px 22px; text-align: center;
-    background: var(--card); border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--red);
+    margin: clamp(36px, 5vw, 52px) 0 0; padding: 26px 22px; text-align: center;
+    background: #7A0608; color: var(--cream); border: 1.5px solid #7A0608;
   }
-  .corporate-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+  .corporate-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: rgba(251, 246, 238, .8); }
   .corporate h2 { font: 600 clamp(20px, 2.6vw, 24px)/1.25 'Spectral', serif; margin: 8px 0 0; }
-  .corporate p { font-size: 16px; line-height: 1.65; color: var(--body); margin: 10px 0 0; }
-  .corporate .book { display: inline-flex; margin: 18px 0 0; }
+  .corporate p { font-size: 16px; line-height: 1.65; color: rgba(251, 246, 238, .92); margin: 10px 0 0; }
+  .corporate .book { display: inline-flex; margin: 18px 0 0; background: var(--cream); border-color: var(--cream); color: var(--red); }
+  .corporate .book:hover { background: var(--card); border-color: var(--card); color: var(--red-dark); }
+  .corporate .book:focus-visible { outline-color: var(--cream); }
   @media (min-width: 720px) {
     .corporate { display: flex; align-items: center; gap: 32px; text-align: left; padding: 26px 30px; }
     .corporate-text { flex: 1; }
@@ -196,65 +224,94 @@
   <main>
     <div class="section-head">
       <h2 class="section-title">Choose a workshop</h2>
-      <p class="section-sub">Pick one and message us on WhatsApp to set a date that suits you.</p>
+      <p class="section-sub">Four workshops, two options in each. Pick one and message us on WhatsApp to set a date that suits you.</p>
       <div class="divider"></div>
     </div>
 
-    <section class="grid" aria-label="8 workshops">
-      <article class="workshop">
-        <h3>Mandala <span class="sep">·</span> <span class="level">Beginner</span></h3>
-        <p class="desc">Start from a blank page. Learn to divide the circle, build up layers of pattern and finish a complete mandala. No drawing experience needed.</p>
-        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Mandala%20%C2%B7%20Beginner%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+    <section class="grid" aria-label="4 workshops">
+      <article class="workshop featured">
+        <span class="badge">Most popular</span>
+        <div class="workshop-intro">
+          <span class="workshop-label">2 levels</span>
+          <h3>Mandala</h3>
+          <div class="divider"></div>
+          <p class="desc">The circle as a meditation: a design built outward from a single centre, ring by ring, with nothing but a compass, a ruler and patience.</p>
+        </div>
+        <ul class="levels">
+          <li>
+            <div class="level-head"><h4>Beginner</h4><span class="price">₹4,500 <small>/ person</small></span></div>
+            <p class="level-desc">Start from a blank page. Learn to divide the circle, build up layers of pattern and finish a complete mandala. No drawing experience needed.</p>
+            <div class="level-foot"><span class="length"><b>2 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Mandala%20%C2%B7%20Beginner%20workshop" target="_blank" rel="noopener" aria-label="Book Mandala · Beginner on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+          <li>
+            <div class="level-head"><h4>Intermediate</h4><span class="price">₹6,500 <small>/ person</small></span></div>
+            <p class="level-desc">For those who have drawn a mandala before: denser compositions, finer detail and more intricate layering.</p>
+            <div class="level-foot"><span class="length"><b>3 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Mandala%20%C2%B7%20Intermediate%20workshop" target="_blank" rel="noopener" aria-label="Book Mandala · Intermediate on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+        </ul>
       </article>
 
       <article class="workshop">
-        <h3>Mandala <span class="sep">·</span> <span class="level">Intermediate</span></h3>
-        <p class="desc">For those who have drawn a mandala before: denser compositions, finer detail and more intricate layering, over three relaxed days.</p>
-        <div class="details"><span class="length"><b>3 days</b> · 2.5 hrs each</span><span class="price">₹6,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Mandala%20%C2%B7%20Intermediate%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <div class="workshop-intro">
+          <span class="workshop-label">2 styles</span>
+          <h3>Madhubani</h3>
+          <div class="divider"></div>
+          <p class="desc">The folk painting of Mithila, in Bihar: bold outlines, every space filled, and motifs of fish, birds and flowers that carry centuries of meaning.</p>
+        </div>
+        <ul class="levels">
+          <li>
+            <div class="level-head"><h4>Line intensive <span class="sep">·</span> <span class="sub">Kachini</span></h4><span class="price">₹4,500 <small>/ person</small></span></div>
+            <p class="level-desc">The fine-line style of Madhubani. Borders, hatching and fills in steady lines, exploring motifs like the fish, the peacock and the lotus.</p>
+            <div class="level-foot"><span class="length"><b>2 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Line%20intensive%20%28Kachini%29%20workshop" target="_blank" rel="noopener" aria-label="Book Madhubani · Line intensive (Kachini) on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+          <li>
+            <div class="level-head"><h4>Colour intensive <span class="sep">·</span> <span class="sub">Bharni</span></h4><span class="price">₹6,500 <small>/ person</small></span></div>
+            <p class="level-desc">The bold, colour-filled style. Outlines, traditional palettes and how to bring a whole composition to life, with motifs like the fish, a symbol of abundance and good fortune.</p>
+            <div class="level-foot"><span class="length"><b>3 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Colour%20intensive%20%28Bharni%29%20workshop" target="_blank" rel="noopener" aria-label="Book Madhubani · Colour intensive (Bharni) on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+        </ul>
       </article>
 
       <article class="workshop">
-        <h3>Madhubani <span class="sep">·</span> <span class="level">Line intensive</span></h3>
-        <p class="desc">Kachni, the line style of Madhubani. Borders, fills and traditional motifs, drawn in fine, steady lines.</p>
-        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Line%20intensive%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <div class="workshop-intro">
+          <span class="workshop-label">2 levels</span>
+          <h3>Tree of Life</h3>
+          <div class="divider"></div>
+          <p class="desc">One of the oldest motifs in Indian folk art: a tree that holds the whole world in its branches, from roots to birds to border.</p>
+        </div>
+        <ul class="levels">
+          <li>
+            <div class="level-head"><h4>Beginner</h4><span class="price">₹4,500 <small>/ person</small></span></div>
+            <p class="level-desc">Build the tree step by step, from roots and branches to leaves, birds and border.</p>
+            <div class="level-foot"><span class="length"><b>2 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Tree%20of%20Life%20%C2%B7%20Beginner%20workshop" target="_blank" rel="noopener" aria-label="Book Tree of Life · Beginner on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+          <li>
+            <div class="level-head"><h4>Intermediate</h4><span class="price">₹6,500 <small>/ person</small></span></div>
+            <p class="level-desc">A larger, more detailed tree: intricate foliage, more creatures and a fuller composition.</p>
+            <div class="level-foot"><span class="length"><b>3 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Tree%20of%20Life%20%C2%B7%20Intermediate%20workshop" target="_blank" rel="noopener" aria-label="Book Tree of Life · Intermediate on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+        </ul>
       </article>
 
       <article class="workshop">
-        <h3>Madhubani <span class="sep">·</span> <span class="level">Colour intensive</span></h3>
-        <p class="desc">Bharni, the bold, colour-filled style of Madhubani. Outlines, traditional palettes and how to bring a whole composition to life with colour.</p>
-        <div class="details"><span class="length"><b>3 days</b> · 2.5 hrs each</span><span class="price">₹6,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Colour%20intensive%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
-      </article>
-
-      <article class="workshop">
-        <h3>Madhubani <span class="sep">·</span> <span class="level">Machli</span></h3>
-        <p class="desc">The fish, or machli, is one of Madhubani’s best-loved symbols of abundance and good fortune. Draw and pattern your own pair in the traditional style.</p>
-        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Machli%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
-      </article>
-
-      <article class="workshop">
-        <h3>Tree of Life <span class="sep">·</span> <span class="level">Beginner</span></h3>
-        <p class="desc">One of the oldest motifs in Indian folk art. Build the tree step by step, from roots and branches to leaves, birds and border.</p>
-        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Tree%20of%20Life%20%C2%B7%20Beginner%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
-      </article>
-
-      <article class="workshop">
-        <h3>Tree of Life <span class="sep">·</span> <span class="level">Intermediate</span></h3>
-        <p class="desc">A larger, more detailed tree: intricate foliage, more creatures and a fuller composition, with an extra day to do it justice.</p>
-        <div class="details"><span class="length"><b>3 days</b> · 2.5 hrs each</span><span class="price">₹6,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Tree%20of%20Life%20%C2%B7%20Intermediate%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
-      </article>
-
-      <article class="workshop">
-        <h3>Pattern <span class="sep">·</span> <span class="level">Exploratory</span></h3>
-        <p class="desc">A playful workshop on pattern itself. Build your own library of motifs and fills, then combine them into a piece that’s entirely yours.</p>
-        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
-        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Pattern%20%C2%B7%20Exploratory%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <div class="workshop-intro">
+          <span class="workshop-label">2 workshops</span>
+          <h3>Exploratory</h3>
+          <div class="divider"></div>
+          <p class="desc">For when you want to play. Step outside a single tradition and make something that’s entirely yours.</p>
+        </div>
+        <ul class="levels">
+          <li>
+            <div class="level-head"><h4>Patterns</h4><span class="price">₹4,500 <small>/ person</small></span></div>
+            <p class="level-desc">A workshop on pattern itself. Build your own library of motifs and fills, then combine them into one piece.</p>
+            <div class="level-foot"><span class="length"><b>2 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Patterns%20workshop" target="_blank" rel="noopener" aria-label="Book Patterns on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+          <li>
+            <div class="level-head"><h4>Madhubani & Mandala fusion</h4><span class="price">₹4,500 <small>/ person</small></span></div>
+            <p class="level-desc">Bring the two together: the geometry of a mandala, filled with the motifs and line work of Madhubani.</p>
+            <div class="level-foot"><span class="length"><b>2 days</b> · 2.5 hrs each</span><a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%26%20Mandala%20fusion%20workshop" target="_blank" rel="noopener" aria-label="Book Madhubani & Mandala fusion on WhatsApp">Book on WhatsApp</a></div>
+          </li>
+        </ul>
       </article>
     </section>
 

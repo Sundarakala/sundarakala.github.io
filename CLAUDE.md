@@ -12,7 +12,8 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   left, the callouts stacked on the right under a small "Offerings" label. Below 1100px everything stacks with
   the callouts above the card (narrower widths made the card's buttons wrap). New offerings go into `.callouts`.
 - `totes.html`: the tote shop. Static product cards, WhatsApp "buy" links, sold-out styling, and a `<dialog>` lightbox.
-- `workshops.html`: workshop listing (8 workshop cards with WhatsApp "Book" links), a photo strip and testimonials.
+- `workshops.html`: workshop listing (4 cards, one per art form, each with two options and their own WhatsApp "Book" links),
+  a photo strip and testimonials.
 - `assets/workshops/<slug>-640.jpg` (640×800): portrait workshop photos, centre-cropped to 4:5. Only this size:
   the tiles are at most ~200px wide. Landscape group photos are `<slug>-1000.jpg` (1000×750, the full 4:3 frame):
   CSS crops them per layout, with an inline `object-position` to keep faces in view. Raw photos are not kept.
@@ -87,12 +88,26 @@ Raw photos are not kept in the repo; the owner deleted them after processing.
 ## Workshops (`workshops.html`)
 
 - All workshops are private, online or in person (Madras), up to 3 people, 2.5 hours a day.
+- One card (`<article class="workshop">`) per art form, with the options as rows in `<ul class="levels">`.
+  From 720px the card is two columns: the intro on the left, the options on the right. The owner cut the list down
+  from 8 separate cards to these 4:
+  - **Mandala** (Beginner, Intermediate): the most popular, so it is `class="workshop featured"`, like a SaaS
+    "recommended" plan: a "Most popular" badge on the top edge, a red border with a red offset shadow, and solid red book buttons.
+  - **Madhubani** (Line intensive · *Kachini*, Colour intensive · *Bharni*). Spell it **Kachini** (the owner's spelling).
+    Motifs like the fish (machli) are mentioned in the descriptions; there is no separate Machli workshop any more.
+  - **Tree of Life** (Beginner, Intermediate).
+  - **Exploratory** (Patterns, Madhubani & Mandala fusion). The fusion workshop's length and price (2 days, ₹4,500)
+    were a guess by Claude; confirm with the owner.
 - 3-day (₹6,500 per person): Mandala · Intermediate, Madhubani · Colour intensive, Tree of Life · Intermediate.
   Everything else is 2-day (₹4,500 per person).
-- Card title format matches the totes: `Art form · Level`. Book message: `Hey, I'd like to book the <Title> workshop`.
-- The card descriptions were drafted by Claude; the owner may rewrite them.
-- Below the grid, a "Corporate workshops" callout (`<aside class="corporate">`, with a red offset shadow to set it
-  apart) links to WhatsApp with `Hey, I'd like to know about corporate workshops and pricing`. It has no price:
+- Book message: `Hey, I'd like to book the <Title> workshop`, where the title is `Art form · Option`, with the
+  Madhubani style name in brackets ("Madhubani · Line intensive (Kachini)"). Exploratory options use the option
+  name alone ("Patterns", "Madhubani & Mandala fusion").
+- The card descriptions and art-form intros were drafted by Claude; the owner may rewrite them.
+- Below the grid, a "Corporate workshops" callout (`<aside class="corporate">`) links to WhatsApp with
+  `Hey, I'd like to know about corporate workshops and pricing`. It is inverted to stand apart: a deep maroon
+  background (`#7A0608`), cream text and a solid cream button with red text. The owner tried the brand red, but
+  cream on it had too little contrast. It has no price:
   corporate pricing is on request. Its copy was drafted by Claude.
 - Testimonials come from a feedback form export, `testimonials.csv` (gitignored: it has phone numbers; deleted
   after use, so ask the owner for a fresh export). Only use people who answered "Yes, with my name". Put new raw photos in `workshop-images/` (gitignored) while processing.
