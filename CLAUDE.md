@@ -31,6 +31,8 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 - `posters/story-*.html` and `.png`: 1080×1920 Instagram/WhatsApp story posters (website launch, workshops).
   The HTML is the source; render with headless Chrome at `--window-size=1080,1920 --allow-file-access-from-files`.
   Keep content out of the top ~230px and bottom ~250px (story UI). The workshops one says "DM us to book", no phone number.
+- Analytics: GoatCounter (`https://sundarakala.goatcounter.com`). Each page has its `count.js` script tag just
+  before `</body>`. Add it to any new page. Posters don't get it.
 - `_config.yml`: keeps `README.md`, `CLAUDE.md`, `tools/` and `posters/` off the published site. GitHub Pages runs Jekyll,
   so add any new non-site files to its `exclude` list.
 - `DESIGN_BRIEF.md`, `brief.txt`: brand and design brief plus the About text. **Gitignored** and local only;
