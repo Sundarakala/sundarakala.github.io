@@ -44,6 +44,19 @@
     background: var(--card); border: 1.5px solid var(--ink); position: relative;
     box-shadow: 5px 5px 0 var(--red); transition: transform .15s, box-shadow .15s;
   }
+  .callouts { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: clamp(18px, 3vw, 26px); }
+  .offerings-label { display: none; }
+  /* Desktop: brand card on the left, offerings stacked on the right */
+  @media (min-width: 1100px) {
+    main {
+      display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 420px); grid-template-areas: "card offers";
+      justify-content: center; align-items: center; column-gap: clamp(32px, 4vw, 56px);
+    }
+    .card { grid-area: card; }
+    .callouts { grid-area: offers; max-width: none; gap: 22px; }
+    .callouts .callout-go-label { display: none; }
+    .offerings-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0 0 -6px; }
+  }
   .callout:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--red); }
   .callout:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
   .thumbs { display: flex; flex: none; }
@@ -98,6 +111,8 @@
   <div class="rule-ticks"></div>
 
   <main>
+    <div class="callouts">
+      <p class="offerings-label">Offerings</p>
     <a class="callout" href="totes.html">
       <span class="thumbs" aria-hidden="true">
         <img src="assets/totes/shop/birds-blooms-cream-green-640.jpg" alt="" width="54" height="68">
@@ -111,6 +126,21 @@
       </span>
       <span class="callout-go"><span class="callout-go-label">Shop totes </span>→</span>
     </a>
+
+    <a class="callout" href="workshops.html">
+      <span class="thumbs" aria-hidden="true">
+        <img src="assets/workshops/mandala-colour-640.jpg" alt="" width="54" height="68">
+        <img src="assets/workshops/madhubani-colour-smile-640.jpg" alt="" width="54" height="68">
+        <img src="assets/workshops/tree-of-life-leaves-640.jpg" alt="" width="54" height="68">
+      </span>
+      <span class="callout-text">
+        <span class="callout-tag">Private workshops</span>
+        <span class="callout-title">Learn folk art with Prasannavika</span>
+        <span class="callout-sub">Mandala, Madhubani &amp; Tree of Life · online or in Madras · up to 3 people</span>
+      </span>
+      <span class="callout-go"><span class="callout-go-label">See workshops </span>→</span>
+    </a>
+    </div>
 
     <div class="card">
       <img class="logo" src="assets/logo.png" alt="Sundarakala lotus logo" width="84" height="84">

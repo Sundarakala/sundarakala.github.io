@@ -6,9 +6,15 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 
 ## Files
 
-- `index.html`: landing page. A single centred card (logo, wordmark, bio, WhatsApp + Instagram buttons) with a
-  "Now available: totes" callout above it that links to `totes.html`.
+- `index.html`: landing page. A brand card (logo, wordmark, bio, WhatsApp + Instagram buttons) and
+  two callouts: "Now available: totes" (links to `totes.html`) and "Private workshops" (links to
+  `workshops.html`), wrapped in `.callouts`. From 1100px `main` becomes two columns: the brand card on the
+  left, the callouts stacked on the right under a small "Offerings" label. Below 1100px everything stacks with
+  the callouts above the card (narrower widths made the card's buttons wrap). New offerings go into `.callouts`.
 - `totes.html`: the tote shop. Static product cards, WhatsApp "buy" links, sold-out styling, and a `<dialog>` lightbox.
+- `workshops.html`: workshop listing (8 workshop cards with WhatsApp "Book" links), a photo strip and testimonials.
+- `assets/workshops/<slug>-640.jpg` (640×800): workshop photos, centre-cropped to 4:5. Only this size: the tiles
+  are at most ~250px wide. Raw photos are not kept.
 - `assets/logo.png`: lotus logo, also the favicon and OG image.
 - `assets/autography-wordmark.woff2`: a subset of the licensed Autography font with only the "Sundarakala" glyphs.
   Use it **only** for the wordmark. The full `assets/Autography.otf` is gitignored and must never be committed.
@@ -67,6 +73,18 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
    the edges at full size.
 
 Raw photos are not kept in the repo; the owner deleted them after processing.
+
+## Workshops (`workshops.html`)
+
+- All workshops are private, online or in person (Madras), up to 3 people, 2.5 hours a day.
+- 3-day (₹6,500 per person): Mandala · Intermediate, Madhubani · Colour intensive, Tree of Life · Intermediate.
+  Everything else is 2-day (₹4,500 per person).
+- Card title format matches the totes: `Art form · Level`. Book message: `Hey, I'd like to book the <Title> workshop`.
+- The card descriptions were drafted by Claude; the owner may rewrite them.
+- Testimonials come from a feedback form export, `testimonials.csv` (gitignored: it has phone numbers; deleted
+  after use, so ask the owner for a fresh export). Only use people who answered "Yes, with my name". Put new raw photos in `workshop-images/` (gitignored) while processing.
+- Photo strip: a scroll-snap row on phones, a 4×2 grid from 720px. Keep it to 8 photos, each of a
+  different person (the owner asked for no two photos from the same participant).
 
 ## Working conventions
 

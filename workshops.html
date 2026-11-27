@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshops · Sundarakala</title>
+<meta name="description" content="Private mandala, Madhubani and Tree of Life workshops with artist Prasannavika. Online or in person in Madras, up to 3 people. From ₹4,500 per person. Book on WhatsApp.">
+<meta property="og:title" content="Workshops · Sundarakala">
+<meta property="og:description" content="Private folk-art workshops with Prasannavika: mandala, Madhubani and Tree of Life. Online or in person, up to 3 people.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sundarakala.com/workshops.html">
+<meta property="og:image" content="https://sundarakala.com/assets/workshops/mandala-colour-640.jpg">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Autography'; src: url('assets/autography-wordmark.woff2') format('woff2'); font-display: swap; }
+  :root {
+    --cream: #FBF6EE;
+    --card: #FDFAF3;
+    --ink: #1a1310;
+    --body: #4a3d33;
+    --muted: #6b5d4d;
+    --red: #C00A0D;
+    --red-dark: #AC0A0D;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Spectral', serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  .rule-red { height: 2px; background: var(--red); }
+  .rule-ticks { height: 7px; background-image: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 8px); opacity: .4; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  header { text-align: center; padding: clamp(36px, 6vw, 64px) 0 0; }
+  .home { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; }
+  .logo { width: clamp(52px, 8vw, 68px); height: auto; }
+  .wordmark { font-family: 'Autography', cursive; font-weight: 400; color: var(--red); font-size: clamp(40px, 8vw, 60px); line-height: .9; margin-top: 10px; padding-bottom: 6px; }
+  h1 { font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 10px 0 0; }
+  .divider { width: 54px; height: 2px; background: var(--red); margin: clamp(20px, 3vw, 28px) auto; }
+  .lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.7; color: var(--body); max-width: 580px; margin: 0 auto; }
+
+  /* Photo strip: a swipeable row on phones (the row scrolls, not the page), a 4×2 grid from 720px */
+  .photos {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px;
+    margin: clamp(32px, 5vw, 48px) -16px 0; padding: 6px 16px 14px; list-style: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .photos::-webkit-scrollbar { display: none; }
+  .photos li { border: 1.5px solid var(--ink); background: var(--card); scroll-snap-align: start; }
+  .photos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .swipe-hint { text-align: center; font: italic 14px/1.4 'Spectral', serif; color: var(--muted); margin: 2px 0 0; }
+  @media (min-width: 720px) {
+    .photos { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: auto; gap: 18px; margin: clamp(32px, 5vw, 48px) 0 0; padding: 0; overflow: visible; }
+    .photos li:nth-child(odd) { transform: rotate(-1.2deg); }
+    .photos li:nth-child(even) { transform: rotate(1.2deg) translateY(8px); }
+    .swipe-hint { display: none; }
+  }
+
+  /* Facts */
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; list-style: none; border: 1.5px solid var(--ink); background: var(--card); }
+  @media (min-width: 720px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  .facts li { padding: 18px 14px 16px; text-align: center; border-color: var(--ink); border-style: solid; border-width: 0; }
+  .facts li:nth-child(odd) { border-right-width: 1.5px; }
+  .facts li:nth-child(-n+2) { border-bottom-width: 1.5px; }
+  @media (min-width: 720px) {
+    .facts li { border-width: 0 1.5px 0 0 !important; }
+    .facts li:last-child { border-right-width: 0 !important; }
+  }
+  .fact-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+  .fact-note { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+  .fact-value { display: block; font: 600 clamp(16px, 2vw, 18px)/1.3 'Spectral', serif; margin-top: 6px; }
+
+  /* Section headings */
+  .section-head { text-align: center; margin: clamp(48px, 7vw, 80px) 0 0; }
+  h2.section-title { font: 600 clamp(24px, 3.6vw, 32px)/1.2 'Spectral', serif; margin: 0; }
+  .section-sub { font-size: 16px; line-height: 1.6; color: var(--muted); font-style: italic; margin: 8px auto 0; max-width: 520px; }
+  .section-head .divider { margin: 18px auto 0; }
+
+  /* Workshop cards */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin: clamp(28px, 4vw, 40px) 0 0; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+  .workshop { display: flex; flex-direction: column; background: var(--card); border: 1.5px solid var(--ink); padding: 22px 20px 20px; }
+  .workshop h3 { font: 600 clamp(20px, 2.6vw, 23px)/1.25 'Spectral', serif; margin: 0; }
+  .workshop h3 .sep { color: var(--red); }
+  .workshop h3 .level { font-weight: 400; color: var(--body); }
+  .desc { font-size: 16px; line-height: 1.65; color: var(--body); margin: 10px 0 0; flex: 1; }
+  .details { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px dashed rgba(26, 19, 16, .35); }
+  .length { font: 500 14px/1.4 'Spectral', serif; color: var(--ink); }
+  .length b { font-weight: 600; }
+  .price { font: 600 17px/1.3 'Spectral', serif; color: var(--red); white-space: nowrap; }
+  .price small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .book {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    margin: 16px 0 0; padding: 12px 18px; border-radius: 999px;
+    border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none;
+    font: 600 14px/1 'Spectral', serif; letter-spacing: .03em;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .book:hover { background: var(--red); border-color: var(--red); color: var(--cream); }
+  .book:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+  /* Testimonials */
+  .quotes { display: grid; grid-template-columns: 1fr; gap: 20px; margin: clamp(28px, 4vw, 40px) 0 0; }
+  @media (min-width: 760px) { .quotes { grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; } }
+  .quote { margin: 0; background: var(--card); border: 1.5px solid var(--ink); padding: 20px 22px 20px; }
+  .quote::before {
+    content: "\201C"; display: block; height: 34px; margin: 0 0 6px -2px;
+    font: 600 72px/1 'Spectral', serif; color: var(--red);
+  }
+  .quote blockquote { margin: 0; }
+  .quote p { font-size: 16px; line-height: 1.7; color: var(--body); margin: 0; }
+  .quote p + p { margin-top: 10px; }
+  .quote figcaption { margin: 16px 0 0; font: 600 15px/1.3 'Spectral', serif; }
+  .quote figcaption::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--red); vertical-align: middle; margin: -2px 10px 0 0; }
+
+  /* Closing */
+  .closing { text-align: center; margin: clamp(48px, 7vw, 80px) auto 0; max-width: 560px; }
+  .closing p { font-size: clamp(16px, 2vw, 18px); line-height: 1.7; color: var(--body); margin: 0; }
+  .btn-wa {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin: 22px 0 0;
+    padding: 14px 26px; border-radius: 999px; background: var(--red); color: var(--cream); text-decoration: none;
+    font: 600 15px/1 'Spectral', serif; letter-spacing: .03em; box-shadow: 0 8px 22px rgba(192, 10, 13, .28);
+    transition: background .15s;
+  }
+  .btn-wa:hover { background: var(--red-dark); }
+  .btn-wa:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+  footer { margin-top: clamp(48px, 7vw, 80px); }
+  footer p { font-size: 12px; line-height: 1.4; color: var(--muted); text-align: center; margin: 0; padding: 18px 16px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="rule-red"></div>
+<div class="rule-ticks"></div>
+<div class="wrap">
+  <header>
+    <a class="home" href="./" aria-label="Sundarakala home">
+      <img class="logo" src="assets/logo.png" alt="" width="68" height="68">
+      <span class="wordmark">Sundarakala</span>
+    </a>
+    <h1>Workshops</h1>
+    <div class="divider"></div>
+    <p class="lede">Learn an Indian folk art form from scratch with Prasannavika: its history, its motifs and its techniques. Each workshop is private, for up to three people, and you go home with a finished piece of your own.</p>
+  </header>
+
+  <ul class="photos" aria-label="Photos from past workshops">
+    <li><img src="assets/workshops/madhubani-colour-smile-640.jpg" alt="A participant smiling up from her Madhubani painting, brush in hand" width="640" height="800"></li>
+    <li><img src="assets/workshops/mandala-colour-640.jpg" alt="A smiling participant colouring the outer ring of a mandala" width="640" height="800"></li>
+    <li><img src="assets/workshops/madhubani-machli-linework-640.jpg" alt="A participant inking a Madhubani fish and lotus painting, with a finished line drawing beside it" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/workshops/mandala-teal-640.jpg" alt="A participant inking the petals of a mandala on a pencil grid" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/workshops/madhubani-colour-fish-640.jpg" alt="A Madhubani painting of fish, flowers and a leafy border being filled with colour" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/workshops/mandala-purple-640.jpg" alt="A participant shading the outer ring of a mandala in purple" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/workshops/tree-of-life-leaves-640.jpg" alt="A participant drawing rows of leaves on a Tree of Life in black pen" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/workshops/mandala-red-glasses-640.jpg" alt="A participant in red glasses inking the first ring of a mandala on a pencil grid" width="640" height="800" loading="lazy"></li>
+  </ul>
+  <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+
+  <ul class="facts">
+    <li><span class="fact-label">Group</span><span class="fact-value">Private</span><span class="fact-note">up to 3 people</span></li>
+    <li><span class="fact-label">Where</span><span class="fact-value">Online or in person</span><span class="fact-note">in Madras</span></li>
+    <li><span class="fact-label">Length</span><span class="fact-value">2 or 3 days</span><span class="fact-note">2.5 hours a day</span></li>
+    <li><span class="fact-label">Price</span><span class="fact-value">From ₹4,500</span><span class="fact-note">per person</span></li>
+  </ul>
+
+  <main>
+    <div class="section-head">
+      <h2 class="section-title">Choose a workshop</h2>
+      <p class="section-sub">Pick one and message us on WhatsApp to set a date that suits you.</p>
+      <div class="divider"></div>
+    </div>
+
+    <section class="grid" aria-label="8 workshops">
+      <article class="workshop">
+        <h3>Mandala <span class="sep">·</span> <span class="level">Beginner</span></h3>
+        <p class="desc">Start from a blank page. Learn to divide the circle, build up layers of pattern and finish a complete mandala. No drawing experience needed.</p>
+        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Mandala%20%C2%B7%20Beginner%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+
+      <article class="workshop">
+        <h3>Mandala <span class="sep">·</span> <span class="level">Intermediate</span></h3>
+        <p class="desc">For those who have drawn a mandala before: denser compositions, finer detail and more intricate layering, over three relaxed days.</p>
+        <div class="details"><span class="length"><b>3 days</b> · 2.5 hrs each</span><span class="price">₹6,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Mandala%20%C2%B7%20Intermediate%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+
+      <article class="workshop">
+        <h3>Madhubani <span class="sep">·</span> <span class="level">Line intensive</span></h3>
+        <p class="desc">Kachni, the line style of Madhubani. Borders, fills and traditional motifs, drawn in fine, steady lines.</p>
+        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Line%20intensive%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+
+      <article class="workshop">
+        <h3>Madhubani <span class="sep">·</span> <span class="level">Colour intensive</span></h3>
+        <p class="desc">Bharni, the bold, colour-filled style of Madhubani. Outlines, traditional palettes and how to bring a whole composition to life with colour.</p>
+        <div class="details"><span class="length"><b>3 days</b> · 2.5 hrs each</span><span class="price">₹6,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Colour%20intensive%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+
+      <article class="workshop">
+        <h3>Madhubani <span class="sep">·</span> <span class="level">Machli</span></h3>
+        <p class="desc">The fish, or machli, is one of Madhubani’s best-loved symbols of abundance and good fortune. Draw and pattern your own pair in the traditional style.</p>
+        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Madhubani%20%C2%B7%20Machli%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+
+      <article class="workshop">
+        <h3>Tree of Life <span class="sep">·</span> <span class="level">Beginner</span></h3>
+        <p class="desc">One of the oldest motifs in Indian folk art. Build the tree step by step, from roots and branches to leaves, birds and border.</p>
+        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Tree%20of%20Life%20%C2%B7%20Beginner%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+
+      <article class="workshop">
+        <h3>Tree of Life <span class="sep">·</span> <span class="level">Intermediate</span></h3>
+        <p class="desc">A larger, more detailed tree: intricate foliage, more creatures and a fuller composition, with an extra day to do it justice.</p>
+        <div class="details"><span class="length"><b>3 days</b> · 2.5 hrs each</span><span class="price">₹6,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Tree%20of%20Life%20%C2%B7%20Intermediate%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+
+      <article class="workshop">
+        <h3>Pattern <span class="sep">·</span> <span class="level">Exploratory</span></h3>
+        <p class="desc">A playful workshop on pattern itself. Build your own library of motifs and fills, then combine them into a piece that’s entirely yours.</p>
+        <div class="details"><span class="length"><b>2 days</b> · 2.5 hrs each</span><span class="price">₹4,500 <small>/ person</small></span></div>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20book%20the%20Pattern%20%C2%B7%20Exploratory%20workshop" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">In their words</h2>
+      <p class="section-sub">From people who have spent a few afternoons drawing with Prasannavika.</p>
+      <div class="divider"></div>
+    </div>
+
+    <section class="quotes" aria-label="Testimonials">
+      <figure class="quote">
+        <blockquote>
+          <p>Sundarakala has been a place that breathes life into every person trusting in the art. Every piece of art done with her in the workshop has been an intense work in the journey of getting back to myself. I learnt the art of surrender along with the art of Madhubani and mandala.</p>
+          <p>A non-judgemental space and person who could welcome you and travel in parallel along with you is not something that you stumble upon every day.</p>
+        </blockquote>
+        <figcaption>Deepika</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Mandala was my first session with her and I was amazed at myself to see the outcome. The fact that she also does the same piece with us, step by step, aids in grasping it better and gives a great amount of confidence.</p>
+          <p>When I compare the artworks I did with her during my first session and the latest one, I am amazed to see the tangible improvements in my strokes, shapes and overall approach to the art form.</p>
+        </blockquote>
+        <figcaption>Gayathri</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Deeply healing, acted as a wonderful distraction. It calmed me down too.</p>
+          <p>During my mandala workshop, I absolutely detested marking all the different degrees and drawing the lines. That was the moment I realised how hard all of this actually is, and my respect for the artist grew exponentially. Seeing the end result made me smile because it showed me how far I had come. Almost like looking at life in retrospect.</p>
+        </blockquote>
+        <figcaption>Swathi</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Enriching, calming and engaging. The workshop helped me deal with postpartum depression because I gained such a precious skill and was able to do several paintings. Prasannavika was an amazing teacher ❤️</p>
+        </blockquote>
+        <figcaption>Vidya Rajaram</figcaption>
+      </figure>
+    </section>
+
+    <div class="closing">
+      <p>Not sure which workshop to start with, or want to come with a friend or two? Just say hello and we’ll help you pick.</p>
+      <a class="btn-wa" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20know%20more%20about%20the%20workshops" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="rule-ticks"></div>
+  <div class="rule-red"></div>
+  <p>© 2026 <a href="./">Sundarakala</a> · Indian folk art, from Madras</p>
+</footer>
+</body>
+</html>

@@ -9,3 +9,7 @@ DESIGN_BRIEF.md
 # Full licensed font file: keep out of the public repo.
 # The site uses a subset (assets/autography-wordmark.woff2) with only the wordmark glyphs.
 assets/Autography.otf
+
+# Workshop feedback form export (has phone numbers) and raw workshop photos. Never commit.
+testimonials.csv
+workshop-images/
