@@ -27,7 +27,10 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   (Kali · Cream & Mustard, Tree of Life · Navy, Rose Vine · Navy, Mithila Muse · Cream). Workshops use
   mandala-colour, madhubani-colour-fish, tree-of-life-leaves, madhubani-colour-smile. Regenerate if those
   totes sell out or the photos change. WhatsApp and others cache previews, so a change can take a while to show.
-- `_config.yml`: keeps `README.md`, `CLAUDE.md` and `tools/` off the published site. GitHub Pages runs Jekyll,
+- `posters/story-*.html` and `.png`: 1080×1920 Instagram/WhatsApp story posters (website launch, workshops).
+  The HTML is the source; render with headless Chrome at `--window-size=1080,1920 --allow-file-access-from-files`.
+  Keep content out of the top ~230px and bottom ~250px (story UI). The workshops one says "DM us to book", no phone number.
+- `_config.yml`: keeps `README.md`, `CLAUDE.md`, `tools/` and `posters/` off the published site. GitHub Pages runs Jekyll,
   so add any new non-site files to its `exclude` list.
 - `DESIGN_BRIEF.md`, `brief.txt`: brand and design brief plus the About text. **Gitignored** and local only;
   read them for tone and brand context.
