@@ -20,6 +20,12 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   Use it **only** for the wordmark. The full `assets/Autography.otf` is gitignored and must never be committed.
 - `assets/totes/shop/<slug>.jpg` (1200×1500) and `<slug>-640.jpg` (640×800): processed tote photos.
 - `tools/tote_photos.py`: the photo pipeline (see below).
+- `assets/og-totes.jpg`, `assets/og-workshops.jpg` (1200×630): link-preview images (`og:image`) for those pages.
+  Each is a 2×2 photo collage with the logo and wordmark in the centre, made by
+  `uv run tools/og_collage.py OUT.jpg TL TR BL BR` (photos are centre-cropped). Totes use available totes
+  (Kali · Cream & Mustard, Tree of Life · Navy, Rose Vine · Navy, Mithila Muse · Cream). Workshops use
+  mandala-colour, madhubani-colour-fish, tree-of-life-leaves, madhubani-colour-smile. Regenerate if those
+  totes sell out or the photos change. WhatsApp and others cache previews, so a change can take a while to show.
 - `_config.yml`: keeps `README.md`, `CLAUDE.md` and `tools/` off the published site. GitHub Pages runs Jekyll,
   so add any new non-site files to its `exclude` list.
 - `DESIGN_BRIEF.md`, `brief.txt`: brand and design brief plus the About text. **Gitignored** and local only;
