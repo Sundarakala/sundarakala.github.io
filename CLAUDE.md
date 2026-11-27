@@ -13,8 +13,9 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   the callouts above the card (narrower widths made the card's buttons wrap). New offerings go into `.callouts`.
 - `totes.html`: the tote shop. Static product cards, WhatsApp "buy" links, sold-out styling, and a `<dialog>` lightbox.
 - `workshops.html`: workshop listing (8 workshop cards with WhatsApp "Book" links), a photo strip and testimonials.
-- `assets/workshops/<slug>-640.jpg` (640×800): workshop photos, centre-cropped to 4:5. Only this size: the tiles
-  are at most ~250px wide. Raw photos are not kept.
+- `assets/workshops/<slug>-640.jpg` (640×800): portrait workshop photos, centre-cropped to 4:5. Only this size:
+  the tiles are at most ~200px wide. Landscape group photos are `<slug>-1000.jpg` (1000×750, the full 4:3 frame):
+  CSS crops them per layout, with an inline `object-position` to keep faces in view. Raw photos are not kept.
 - `assets/logo.png`: lotus logo, also the favicon and OG image.
 - `assets/autography-wordmark.woff2`: a subset of the licensed Autography font with only the "Sundarakala" glyphs.
   Use it **only** for the wordmark. The full `assets/Autography.otf` is gitignored and must never be committed.
@@ -92,8 +93,11 @@ Raw photos are not kept in the repo; the owner deleted them after processing.
   corporate pricing is on request. Its copy was drafted by Claude.
 - Testimonials come from a feedback form export, `testimonials.csv` (gitignored: it has phone numbers; deleted
   after use, so ask the owner for a fresh export). Only use people who answered "Yes, with my name". Put new raw photos in `workshop-images/` (gitignored) while processing.
-- Photo strip: a scroll-snap row on phones, a 4×2 grid from 720px. Keep it to 8 photos, each of a
-  different person (the owner asked for no two photos from the same participant).
+- Photo strip: a scroll-snap row on phones, a 5-column grid from 720px. 12 photos: 9 portrait tiles and 3
+  landscape `<li class="wide">` tiles. A wide tile spans 2 columns on the grid and the full screen width on phones,
+  at the same height as the portraits. The grid has 3 rows of 5 units, with one wide tile per row in a zigzag
+  (columns 2–3, 4–5, 2–3). Keep the art forms mixed. One person can be in more than one photo if the photos come
+  from different workshops. Don't use two photos of the same person from the same workshop.
 
 ## Working conventions
 

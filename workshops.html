@@ -43,20 +43,27 @@
   .divider { width: 54px; height: 2px; background: var(--red); margin: clamp(20px, 3vw, 28px) auto; }
   .lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.7; color: var(--body); max-width: 580px; margin: 0 auto; }
 
-  /* Photo strip: a swipeable row on phones (the row scrolls, not the page), a 4×2 grid from 720px */
+  /* Photo strip: a swipeable row on phones (the row scrolls, not the page), a 5-column grid from 720px.
+     Portrait tiles are 4:5. Landscape group photos (.wide) fill the screen width on phones and span two
+     columns on the grid, at the same height as their row (the photo is cropped to fit). */
   .photos {
-    display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px;
+    display: flex; gap: 12px;
     margin: clamp(32px, 5vw, 48px) -16px 0; padding: 6px 16px 14px; list-style: none;
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none;
   }
   .photos::-webkit-scrollbar { display: none; }
-  .photos li { border: 1.5px solid var(--ink); background: var(--card); scroll-snap-align: start; }
+  .photos li { flex: 0 0 62%; position: relative; border: 1.5px solid var(--ink); background: var(--card); scroll-snap-align: start; }
+  .photos li.wide { flex-basis: 100%; }
   .photos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .photos .wide img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   .swipe-hint { text-align: center; font: italic 14px/1.4 'Spectral', serif; color: var(--muted); margin: 2px 0 0; }
   @media (min-width: 720px) {
-    .photos { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: auto; gap: 18px; margin: clamp(32px, 5vw, 48px) 0 0; padding: 0; overflow: visible; }
+    .photos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin: clamp(32px, 5vw, 48px) 0 0; padding: 0; overflow: visible; }
+    .photos li.wide { grid-column: span 2; }
     .photos li:nth-child(odd) { transform: rotate(-1.2deg); }
     .photos li:nth-child(even) { transform: rotate(1.2deg) translateY(8px); }
+    .photos li.wide:nth-child(odd) { transform: rotate(-.6deg); }
+    .photos li.wide:nth-child(even) { transform: rotate(.6deg) translateY(8px); }
     .swipe-hint { display: none; }
   }
 
@@ -165,11 +172,15 @@
 
   <ul class="photos" aria-label="Photos from past workshops">
     <li><img src="assets/workshops/madhubani-colour-smile-640.jpg" alt="A participant smiling up from her Madhubani painting, brush in hand" width="640" height="800"></li>
+    <li class="wide"><img src="assets/workshops/tree-of-life-pair-1000.jpg" alt="Two participants at a shared table, one inking the leaves of a Tree of Life" width="1000" height="750" loading="lazy" style="object-position: 50% 30%"></li>
     <li><img src="assets/workshops/mandala-colour-640.jpg" alt="A smiling participant colouring the outer ring of a mandala" width="640" height="800"></li>
     <li><img src="assets/workshops/madhubani-machli-linework-640.jpg" alt="A participant inking a Madhubani fish and lotus painting, with a finished line drawing beside it" width="640" height="800" loading="lazy"></li>
     <li><img src="assets/workshops/mandala-teal-640.jpg" alt="A participant inking the petals of a mandala on a pencil grid" width="640" height="800" loading="lazy"></li>
     <li><img src="assets/workshops/madhubani-colour-fish-640.jpg" alt="A Madhubani painting of fish, flowers and a leafy border being filled with colour" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/workshops/border-linework-640.jpg" alt="A participant inking a flower-chain border around a sheet" width="640" height="800" loading="lazy"></li>
+    <li class="wide"><img src="assets/workshops/madhubani-colour-pair-1000.jpg" alt="Two participants filling Madhubani fish borders in red and black" width="1000" height="750" loading="lazy" style="object-position: 50% 25%"></li>
     <li><img src="assets/workshops/mandala-purple-640.jpg" alt="A participant shading the outer ring of a mandala in purple" width="640" height="800" loading="lazy"></li>
+    <li class="wide"><img src="assets/workshops/madhubani-machli-pair-1000.jpg" alt="Two participants inking Madhubani fish on a pencil grid" width="1000" height="750" loading="lazy" style="object-position: 50% 30%"></li>
     <li><img src="assets/workshops/tree-of-life-leaves-640.jpg" alt="A participant drawing rows of leaves on a Tree of Life in black pen" width="640" height="800" loading="lazy"></li>
     <li><img src="assets/workshops/mandala-violet-pen-640.jpg" alt="A participant inking the patterned rings of a mandala with a violet pen" width="640" height="800" loading="lazy"></li>
   </ul>
