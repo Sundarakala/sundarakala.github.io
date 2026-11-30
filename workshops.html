@@ -208,10 +208,13 @@
     .corporate .book { margin: 0; flex: none; }
   }
 
-  /* Testimonials */
-  .quotes { display: grid; grid-template-columns: 1fr; gap: 20px; margin: clamp(28px, 4vw, 40px) 0 0; }
-  @media (min-width: 760px) { .quotes { grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; } }
-  .quote { margin: 0; background: var(--card); border: 1.5px solid var(--ink); padding: 20px 22px 20px; }
+  /* Testimonials: a masonry of cards (CSS columns), with the key line in each picked out by a
+     highlighter-style <mark>, Basecamp-like. */
+  .quotes { columns: 1; column-gap: 24px; margin: clamp(28px, 4vw, 40px) 0 0; }
+  @media (min-width: 720px) { .quotes { columns: 2; } }
+  @media (min-width: 980px) { .quotes { columns: 3; } }
+  .quote { margin: 0 0 20px; break-inside: avoid; background: var(--card); border: 1.5px solid var(--ink); padding: 20px 22px 20px; }
+  @media (min-width: 720px) { .quote { margin-bottom: 24px; } }
   .quote::before {
     content: "\201C"; display: block; height: 34px; margin: 0 0 6px -2px;
     font: 600 72px/1 'Spectral', serif; color: var(--red);
@@ -219,6 +222,12 @@
   .quote blockquote { margin: 0; }
   .quote p { font-size: 16px; line-height: 1.7; color: var(--body); margin: 0; }
   .quote p + p { margin-top: 10px; }
+  .quote mark {
+    color: var(--ink); font-weight: 600; padding: 0 .12em; margin: 0 -.12em;
+    background: linear-gradient(104deg, rgba(246, 205, 92, 0) .3%, rgba(246, 205, 92, .55) 2%, rgba(246, 205, 92, .5) 97%, rgba(246, 205, 92, 0) 99.7%);
+    background-position: 0 .38em; background-size: 100% 1.05em; background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
   .quote figcaption { margin: 16px 0 0; font: 600 15px/1.3 'Spectral', serif; }
   .quote figcaption::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--red); vertical-align: middle; margin: -2px 10px 0 0; }
 
@@ -422,7 +431,15 @@
     <section class="quotes" aria-label="Testimonials">
       <figure class="quote">
         <blockquote>
-          <p>Sundarakala has been a place that breathes life into every person trusting in the art. Every piece of art done with her in the workshop has been an intense work in the journey of getting back to myself. I learnt the art of surrender along with the art of Madhubani and mandala.</p>
+          <p>I can’t possibly put into simple phrases what the workshop meant to me during a stressful time. It was so therapeutic, and also very informative. Prasanna <mark>knows exactly when it’s a teaching moment for the technique, and an exploration moment for the learner.</mark></p>
+          <p>Even though she taught technique, order, process and designs, she helped me lean into my creativity and make the artwork my own.</p>
+        </blockquote>
+        <figcaption>Meghana Sridhar</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Sundarakala has been a place that breathes life into every person trusting in the art. Every piece of art done with her in the workshop has been an intense work in the journey of getting back to myself. <mark>I learnt the art of surrender along with the art of Madhubani and mandala.</mark></p>
           <p>A non-judgemental space and person who could welcome you and travel in parallel along with you is not something that you stumble upon every day.</p>
         </blockquote>
         <figcaption>Deepika</figcaption>
@@ -430,15 +447,69 @@
 
       <figure class="quote">
         <blockquote>
+          <p><mark>It felt like time paused briefly</mark> when I attended a workshop, because I was so focused on what I was creating, without any distractions.</p>
+          <p>Prasannavika is an amazing artist who explains the history of the art form, shows you how to create the artwork patiently, and is super encouraging. My favourite moment? Definitely aunty’s tea! And Sam and Minnal making an appearance.</p>
+        </blockquote>
+        <figcaption>Manasa</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Enriching, calming and engaging. <mark>The workshop helped me deal with postpartum depression</mark> because I gained such a precious skill and was able to do several paintings. Prasannavika was an amazing teacher ❤️</p>
+        </blockquote>
+        <figcaption>Vidya Rajaram</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Being part of the Sundarakala workshops <mark>made my inner child happy every single time.</mark> Every curve or line I drew was appreciated by Prasanna, and that encouragement was the driving force for me to learn an art I never knew I would attempt in my life.</p>
+          <p>Sundarakala is home. We could speak our hearts out and laugh about it all while actually learning some great art. It has been the most relaxing and therapeutic journey for me.</p>
+        </blockquote>
+        <figcaption>Bhavya</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
           <p>Mandala was my first session with her and I was amazed at myself to see the outcome. The fact that she also does the same piece with us, step by step, aids in grasping it better and gives a great amount of confidence.</p>
-          <p>When I compare the artworks I did with her during my first session and the latest one, I am amazed to see the tangible improvements in my strokes, shapes and overall approach to the art form.</p>
+          <p>When I compare the artworks I did with her during my first session and the latest one, I am amazed to see <mark>the tangible improvements in my strokes, shapes and overall approach</mark> to the art form.</p>
         </blockquote>
         <figcaption>Gayathri</figcaption>
       </figure>
 
       <figure class="quote">
         <blockquote>
-          <p>Deeply healing, acted as a wonderful distraction. It calmed me down too.</p>
+          <p>It was an amazing experience, and <mark>discovering that I still have the ability to draw</mark> something is great. I liked how the workshop was a mix of conversation and art, which made the experience so pleasant.</p>
+          <p>Every moment was well spent and finished perfectly in time.</p>
+        </blockquote>
+        <figcaption>Pooja Ravinath</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Focusing on drawing repetitive, steady lines, like in Madhubani art, causes a wonderful mental shift. It acts almost like a mindfulness exercise: <mark>the constant chatter in your brain quiets down</mark> as you focus entirely on the spacing, rhythm and flow of your pen or brush.</p>
+          <p>I am generally someone who struggles to step out of my comfort zone. But the workshop made me believe that I could also create beautiful art.</p>
+        </blockquote>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>I attended the beginners’ Mandala workshop with no prior knowledge or experience of the art form. It was easy going, with insights about the art form, and <mark>it was a lot of fun to draw and colour as an adult.</mark> Prasannavika was warm and approachable throughout.</p>
+          <p>When she explained how Buddhist monks make mandalas in sand and then wipe them away, it put to rest my anxieties about doing a perfect job, and I could focus on the art at hand in that moment.</p>
+        </blockquote>
+        <figcaption>Yashaswini</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p><mark>It was everything I had hoped for</mark> when I signed up for a workshop. I loved learning and understanding new art forms, and the freedom to explore and absolutely relax while doing so. Easily the best I would go to for anyone looking to tap into their creativity.</p>
+          <p>No amount of time spent doing art with Prasanna ever feels enough. I’ve loved every workshop with Sundarakala.</p>
+        </blockquote>
+        <figcaption>Anju</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p><mark>Deeply healing</mark>, acted as a wonderful distraction. It calmed me down too.</p>
           <p>During my mandala workshop, I absolutely detested marking all the different degrees and drawing the lines. That was the moment I realised how hard all of this actually is, and my respect for the artist grew exponentially. Seeing the end result made me smile because it showed me how far I had come. Almost like looking at life in retrospect.</p>
         </blockquote>
         <figcaption>Swathi</figcaption>
@@ -446,9 +517,18 @@
 
       <figure class="quote">
         <blockquote>
-          <p>Enriching, calming and engaging. The workshop helped me deal with postpartum depression because I gained such a precious skill and was able to do several paintings. Prasannavika was an amazing teacher ❤️</p>
+          <p>I was able to learn an art from scratch, and Prasannavika patiently helped me through the workshop. The best part was <mark>the individual attention you get,</mark> which is hard to find in workshops now.</p>
+          <p>And the appreciation she gives you at every step.</p>
         </blockquote>
-        <figcaption>Vidya Rajaram</figcaption>
+        <figcaption>Swetha Raghu</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p><mark>It was the perfect way to learn an artistic form</mark>, and feel productive doing it.</p>
+          <p>My favourite moment: when you realise the piece you’re working on is slowly coming together.</p>
+        </blockquote>
+        <figcaption>S G Karthik</figcaption>
       </figure>
     </section>
 

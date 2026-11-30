@@ -124,7 +124,11 @@ Raw photos are not kept in the repo; the owner deleted them after processing.
   cream on it had too little contrast. It has no price:
   corporate pricing is on request. Its copy was drafted by Claude.
 - Testimonials come from a feedback form export, `testimonials.csv` (gitignored: it has phone numbers; deleted
-  after use, so ask the owner for a fresh export). Only use people who answered "Yes, with my name". Put new raw photos in `workshop-images/` (gitignored) while processing.
+  after use, so ask the owner for a fresh export). Only use people who answered "Yes, with my name"; people who answered "Yes, anonymously" are captioned
+  "Anonymous", and "No, just for your internal consumption" means leave them out. The quotes are lightly edited
+  (typos, the brand name spelled right) and sit in a masonry of CSS columns (1 / 2 from 720px / 3 from 980px).
+  The key phrase in each is wrapped in `<mark>` for a yellow highlighter look, like basecamp.com. Keep one
+  short highlight per quote. Put new raw photos in `workshop-images/` (gitignored) while processing.
 - "Made in this workshop": under each art form's description, a `<figure class="made">` with a row of 4 square
   thumbnails of students' work (process shots are fine, the owner said). Files: `assets/workshops/work/<artform>-N-240.jpg`
   (240×240 square crop centred on the artwork; tiles show at ~70–85px) linking to `<artform>-N-1200.jpg` (the full uncropped photo, 1200px long
