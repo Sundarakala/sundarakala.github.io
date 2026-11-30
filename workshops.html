@@ -228,6 +228,12 @@
     background-position: 0 .38em; background-size: 100% 1.05em; background-repeat: no-repeat;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
+  /* One featured quote spans all the columns, so the other 12 split evenly (4/4/4, 6/6). */
+  .quote.featured { column-span: all; }
+  @media (min-width: 720px) {
+    .quote.featured { padding: 28px 36px 26px; }
+    .quote.featured p { font-size: 20px; line-height: 1.65; max-width: 50em; }
+  }
   .quote figcaption { margin: 16px 0 0; font: 600 15px/1.3 'Spectral', serif; }
   .quote figcaption::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--red); vertical-align: middle; margin: -2px 10px 0 0; }
 
@@ -429,20 +435,12 @@
     </div>
 
     <section class="quotes" aria-label="Testimonials">
-      <figure class="quote">
+      <figure class="quote featured">
         <blockquote>
           <p>I can’t possibly put into simple phrases what the workshop meant to me during a stressful time. It was so therapeutic, and also very informative. Prasanna <mark>knows exactly when it’s a teaching moment for the technique, and an exploration moment for the learner.</mark></p>
           <p>Even though she taught technique, order, process and designs, she helped me lean into my creativity and make the artwork my own.</p>
         </blockquote>
         <figcaption>Meghana Sridhar</figcaption>
-      </figure>
-
-      <figure class="quote">
-        <blockquote>
-          <p>Sundarakala has been a place that breathes life into every person trusting in the art. Every piece of art done with her in the workshop has been an intense work in the journey of getting back to myself. <mark>I learnt the art of surrender along with the art of Madhubani and mandala.</mark></p>
-          <p>A non-judgemental space and person who could welcome you and travel in parallel along with you is not something that you stumble upon every day.</p>
-        </blockquote>
-        <figcaption>Deepika</figcaption>
       </figure>
 
       <figure class="quote">
@@ -462,18 +460,25 @@
 
       <figure class="quote">
         <blockquote>
-          <p>Being part of the Sundarakala workshops <mark>made my inner child happy every single time.</mark> Every curve or line I drew was appreciated by Prasanna, and that encouragement was the driving force for me to learn an art I never knew I would attempt in my life.</p>
-          <p>Sundarakala is home. We could speak our hearts out and laugh about it all while actually learning some great art. It has been the most relaxing and therapeutic journey for me.</p>
+          <p>I attended the beginners’ Mandala workshop with no prior knowledge or experience of the art form. It was easy going, with insights about the art form, and <mark>it was a lot of fun to draw and colour as an adult.</mark> Prasannavika was warm and approachable throughout.</p>
+          <p>When she explained how Buddhist monks make mandalas in sand and then wipe them away, it put to rest my anxieties about doing a perfect job, and I could focus on the art at hand in that moment.</p>
         </blockquote>
-        <figcaption>Bhavya</figcaption>
+        <figcaption>Yashaswini</figcaption>
       </figure>
 
       <figure class="quote">
         <blockquote>
-          <p>Mandala was my first session with her and I was amazed at myself to see the outcome. The fact that she also does the same piece with us, step by step, aids in grasping it better and gives a great amount of confidence.</p>
-          <p>When I compare the artworks I did with her during my first session and the latest one, I am amazed to see <mark>the tangible improvements in my strokes, shapes and overall approach</mark> to the art form.</p>
+          <p>Focusing on drawing repetitive, steady lines, like in Madhubani art, causes a wonderful mental shift. It acts almost like a mindfulness exercise: <mark>the constant chatter in your brain quiets down</mark> as you focus entirely on the spacing, rhythm and flow of your pen or brush.</p>
+          <p>I am generally someone who struggles to step out of my comfort zone. But the workshop made me believe that I could also create beautiful art.</p>
         </blockquote>
-        <figcaption>Gayathri</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Sundarakala has been a place that breathes life into every person trusting in the art. Every piece of art done with her in the workshop has been an intense work in the journey of getting back to myself. <mark>I learnt the art of surrender along with the art of Madhubani and mandala.</mark></p>
+          <p>A non-judgemental space and person who could welcome you and travel in parallel along with you is not something that you stumble upon every day.</p>
+        </blockquote>
+        <figcaption>Deepika</figcaption>
       </figure>
 
       <figure class="quote">
@@ -486,33 +491,10 @@
 
       <figure class="quote">
         <blockquote>
-          <p>Focusing on drawing repetitive, steady lines, like in Madhubani art, causes a wonderful mental shift. It acts almost like a mindfulness exercise: <mark>the constant chatter in your brain quiets down</mark> as you focus entirely on the spacing, rhythm and flow of your pen or brush.</p>
-          <p>I am generally someone who struggles to step out of my comfort zone. But the workshop made me believe that I could also create beautiful art.</p>
+          <p>Being part of the Sundarakala workshops <mark>made my inner child happy every single time.</mark> Every curve or line I drew was appreciated by Prasanna, and that encouragement was the driving force for me to learn an art I never knew I would attempt in my life.</p>
+          <p>Sundarakala is home. We could speak our hearts out and laugh about it all while actually learning some great art. It has been the most relaxing and therapeutic journey for me.</p>
         </blockquote>
-      </figure>
-
-      <figure class="quote">
-        <blockquote>
-          <p>I attended the beginners’ Mandala workshop with no prior knowledge or experience of the art form. It was easy going, with insights about the art form, and <mark>it was a lot of fun to draw and colour as an adult.</mark> Prasannavika was warm and approachable throughout.</p>
-          <p>When she explained how Buddhist monks make mandalas in sand and then wipe them away, it put to rest my anxieties about doing a perfect job, and I could focus on the art at hand in that moment.</p>
-        </blockquote>
-        <figcaption>Yashaswini</figcaption>
-      </figure>
-
-      <figure class="quote">
-        <blockquote>
-          <p><mark>It was everything I had hoped for</mark> when I signed up for a workshop. I loved learning and understanding new art forms, and the freedom to explore and absolutely relax while doing so. Easily the best I would go to for anyone looking to tap into their creativity.</p>
-          <p>No amount of time spent doing art with Prasanna ever feels enough. I’ve loved every workshop with Sundarakala.</p>
-        </blockquote>
-        <figcaption>Anju</figcaption>
-      </figure>
-
-      <figure class="quote">
-        <blockquote>
-          <p><mark>Deeply healing</mark>, acted as a wonderful distraction. It calmed me down too.</p>
-          <p>During my mandala workshop, I absolutely detested marking all the different degrees and drawing the lines. That was the moment I realised how hard all of this actually is, and my respect for the artist grew exponentially. Seeing the end result made me smile because it showed me how far I had come. Almost like looking at life in retrospect.</p>
-        </blockquote>
-        <figcaption>Swathi</figcaption>
+        <figcaption>Bhavya</figcaption>
       </figure>
 
       <figure class="quote">
@@ -525,10 +507,34 @@
 
       <figure class="quote">
         <blockquote>
+          <p><mark>It was everything I had hoped for</mark> when I signed up for a workshop. I loved learning and understanding new art forms, and the freedom to explore and absolutely relax while doing so. Easily the best I would go to for anyone looking to tap into their creativity.</p>
+          <p>No amount of time spent doing art with Prasanna ever feels enough. I’ve loved every workshop with Sundarakala.</p>
+        </blockquote>
+        <figcaption>Anju</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
           <p><mark>It was the perfect way to learn an artistic form</mark>, and feel productive doing it.</p>
           <p>My favourite moment: when you realise the piece you’re working on is slowly coming together.</p>
         </blockquote>
         <figcaption>S G Karthik</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p>Mandala was my first session with her and I was amazed at myself to see the outcome. The fact that she also does the same piece with us, step by step, aids in grasping it better and gives a great amount of confidence.</p>
+          <p>When I compare the artworks I did with her during my first session and the latest one, I am amazed to see <mark>the tangible improvements in my strokes, shapes and overall approach</mark> to the art form.</p>
+        </blockquote>
+        <figcaption>Gayathri</figcaption>
+      </figure>
+
+      <figure class="quote">
+        <blockquote>
+          <p><mark>Deeply healing</mark>, acted as a wonderful distraction. It calmed me down too.</p>
+          <p>During my mandala workshop, I absolutely detested marking all the different degrees and drawing the lines. That was the moment I realised how hard all of this actually is, and my respect for the artist grew exponentially. Seeing the end result made me smile because it showed me how far I had come. Almost like looking at life in retrospect.</p>
+        </blockquote>
+        <figcaption>Swathi</figcaption>
       </figure>
     </section>
 
