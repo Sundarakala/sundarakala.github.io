@@ -125,6 +125,10 @@ Raw photos are not kept in the repo; the owner deleted them after processing.
   corporate pricing is on request. Its copy was drafted by Claude.
 - Testimonials come from a feedback form export, `testimonials.csv` (gitignored: it has phone numbers; deleted
   after use, so ask the owner for a fresh export). Only use people who answered "Yes, with my name". Put new raw photos in `workshop-images/` (gitignored) while processing.
+- "Made in this workshop": under each art form's description, a `<figure class="made">` with a row of 4 square
+  thumbnails of students' work (process shots are fine, the owner said). Files: `assets/workshops/work/<artform>-N-240.jpg`
+  (240×240 square crop centred on the artwork; tiles show at ~70–85px) linking to `<artform>-N-1200.jpg` (the full uncropped photo, 1200px long
+  edge). Tapping opens a `<dialog>` lightbox, styled like the totes one; the arrows step through that card's photos only.
 - Photo strip: a scroll-snap row on phones, a 5-column grid from 720px. 12 photos: 9 portrait tiles and 3
   landscape `<li class="wide">` tiles. A wide tile spans 2 columns on the grid and the full screen width on phones,
   at the same height as the portraits. The grid has 3 rows of 5 units, with one wide tile per row in a zigzag
