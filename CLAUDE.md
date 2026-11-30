@@ -25,7 +25,7 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 - `assets/og-totes.jpg`, `assets/og-workshops.jpg` (1200×630): link-preview images (`og:image`) for those pages.
   Each is a 2×2 photo collage with the logo and wordmark in the centre, made by
   `uv run tools/og_collage.py OUT.jpg TL TR BL BR` (photos are centre-cropped). Totes use available totes
-  (Kali · Cream & Mustard, Tree of Life · Navy, Rose Vine · Navy, Mithila Muse · Cream). Workshops use
+  (Mithila Muse · Cream, Tree of Life · Navy, Mithila Muse · Navy, Fish Pond · Cream). Workshops use
   mandala-colour, madhubani-colour-fish, tree-of-life-leaves, madhubani-colour-smile. Regenerate if those
   totes sell out or the photos change. WhatsApp and others cache previews, so a change can take a while to show.
 - `posters/story-*.html` and `.png`: 1080×1920 Instagram/WhatsApp story posters (website launch, workshops).
