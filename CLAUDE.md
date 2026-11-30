@@ -111,9 +111,8 @@ Raw photos are not kept in the repo; the owner deleted them after processing.
   - **Madhubani** (Line intensive · *Kachini*, Colour intensive · *Bharni*). Spell it **Kachini** (the owner's spelling).
     Motifs like the fish (machli) are mentioned in the descriptions; there is no separate Machli workshop any more.
   - **Tree of Life** (Beginner, Intermediate).
-  - **Exploratory** (Patterns, Madhubani & Mandala fusion). The fusion workshop's length and price (2 days, ₹4,500)
-    were a guess by Claude; confirm with the owner.
-- 3-day (₹6,500 per person): Mandala · Intermediate, Madhubani · Colour intensive, Tree of Life · Intermediate.
+  - **Exploratory** (Patterns, Madhubani & Mandala fusion). The fusion workshop is 3 days (the owner's call).
+- 3-day (₹6,500 per person): Mandala · Intermediate, Tree of Life · Intermediate, Madhubani & Mandala fusion.
   Everything else is 2-day (₹4,500 per person).
 - Book message: `Hey, I'd like to book the <Title> workshop`, where the title is `Art form · Option`, with the
   Madhubani style name in brackets ("Madhubani · Line intensive (Kachini)"). Exploratory options use the option
