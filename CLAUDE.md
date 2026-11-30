@@ -31,6 +31,13 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 - `posters/story-*.html` and `.png`: 1080×1920 Instagram/WhatsApp story posters (website launch, workshops).
   The HTML is the source; render with headless Chrome at `--window-size=1080,1920 --allow-file-access-from-files`.
   Keep content out of the top ~230px and bottom ~250px (story UI). The workshops one says "DM us to book", no phone number.
+- SEO: `robots.txt`, `sitemap.xml` (add any new page to it) and, in each page's `<head>`, a `<link rel="canonical">`
+  and a JSON-LD block: `LocalBusiness` on the home page, one `Product` per tote in `totes.html`, one `Course` per
+  workshop option in `workshops.html`. The JSON-LD repeats names, prices, lengths and availability from the cards,
+  so **change both together**. Titles, descriptions and one visible line per page say "Chennai" as well as "Madras":
+  people search for Chennai, the brand voice stays Madras. Testimonials are deliberately not marked up as reviews.
+- `assets/og-home.jpg`: the home page's link preview, from the same collage tool (mandala-colour, Mithila Muse · Cream,
+  Tree of Life · Navy, madhubani-colour-smile).
 - Analytics: GoatCounter (`https://sundarakala.goatcounter.com`). Each page has its `count.js` script tag just
   before `</body>`. Add it to any new page. Posters don't get it.
 - `_config.yml`: keeps `README.md`, `CLAUDE.md`, `tools/` and `posters/` off the published site. GitHub Pages runs Jekyll,
@@ -71,7 +78,8 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 - **Sold out:** change `<article class="product">` to `<article class="product sold-out">`. CSS adds the diagonal
   banner, strikes through the price and greys the photo. JS turns the buy button into a disabled "Sold out"
   label. The lightbox picks it up automatically. Also **move the whole `<article>` into the "Sold out" grid**
-  (the lightbox runs through both grids in DOM order).
+  (the lightbox runs through both grids in DOM order). And set that tote's `availability` to `OutOfStock` in the
+  JSON-LD block in the `<head>`.
 - The lightbox is a native `<dialog>` built from the cards at runtime (photo `href` = full image, plus cloned
   name, price and buy button). It handles arrows, swipe and Esc, and focus goes back to the card on close.
   Without JS, the photo link still opens the image.
@@ -86,7 +94,7 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
    "strap tint"), writes both sizes to `assets/totes/shop/`, and prints the card HTML on stdout.
    The first run downloads a ~1 GB model.
 3. Paste the card into the "Available now" grid, next to its sibling colour if that one is
-   also available. Update the "10 designs" count in the `index.html` callout if the number of designs changed.
+   also available. Add a matching `Product` line to the JSON-LD block in the `<head>`. Update the "10 designs" count in the `index.html` callout if the number of designs changed.
 4. Look at the output image before committing. If a tote has a lot of white close to the floor colour, check
    the edges at full size.
 
