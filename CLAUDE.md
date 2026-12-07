@@ -7,8 +7,10 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 ## Files
 
 - `index.html`: landing page. A brand card (logo, wordmark, bio, WhatsApp + Instagram buttons) and
-  two callouts: "Now available: totes" (links to `totes.html`) and "Private workshops" (links to
-  `workshops.html`), wrapped in `.callouts`. From 1100px `main` becomes two columns: the brand card on the
+  two callouts, wrapped in `.callouts`: "Private workshops" (links to `workshops.html`) and the totes one (links to
+  `totes.html`). While every tote is sold out, the totes callout comes second, says "Sold out · Totes are refilling soon",
+  and has `class="callout dull"` (greyscale thumbs, muted tag and border, beige shadow instead of red). When stock
+  is back, remove `dull`, restore the "Now available" copy, and decide with the owner which callout goes first. From 1100px `main` becomes two columns: the brand card on the
   left, the callouts stacked on the right under a small "Offerings" label. Below 1100px everything stacks with
   the callouts above the card (narrower widths made the card's buttons wrap). New offerings go into `.callouts`.
 - `totes.html`: the tote shop. Static product cards, WhatsApp "buy" links, sold-out styling, and a `<dialog>` lightbox.
@@ -66,7 +68,10 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   `<section class="grid">` under an `<h2 class="section-label">`. Within each grid, keep the colours of one design
   next to each other. The available grid (`.grid.available`) is 4 columns from 900px so the current four totes
   sit on one row (the owner asked); the sold-out grid stays at 3. Revisit the column count if the number of
-  available totes changes.
+  available totes changes. **As of 2026-12-07 every tote is sold out**, so the "Available now" heading and grid were
+  removed; the page goes straight from the reserve note to the "Sold out" grid. The header's price pill
+  (`<p class="price-note"><b>₹1,499</b> each · shipping included</p>`, after the lede) was removed too; its CSS is kept.
+  Put them back when new stock arrives (the HTML comment at the top of `<main>` shows the grid markup).
 - Between the two grids sits `<aside class="reserve">` ("We're printing more"): a note that a new batch is being
   printed, with a red "Reserve on WhatsApp" button (message: `Hey, I'd like to reserve a tote from the next batch`).
   Its copy was drafted by Claude from the owner's note. Remove it once the reprint is in stock.
