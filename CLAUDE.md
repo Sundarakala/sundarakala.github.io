@@ -13,7 +13,8 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   beige shadow instead of red), "Sold out · Totes are refilling soon". From 1100px `main` becomes two columns: the brand card on the
   left, the callouts stacked on the right under a small "Offerings" label. Below 1100px everything stacks with
   the callouts above the card (narrower widths made the card's buttons wrap). New offerings go into `.callouts`.
-- `totes.html`: the tote shop. Static product cards, WhatsApp "buy" links, sold-out styling, and a `<dialog>` lightbox.
+- `totes.html`: the tote shop. One static card per design with colour dots for its bags, WhatsApp "buy" links,
+  sold-out styling, and a `<dialog>` lightbox.
 - `workshops.html`: workshop listing (4 cards, one per art form, each with two options and their own WhatsApp "Book" links),
   a photo strip and testimonials.
 - `assets/workshops/<slug>-640.jpg` (640×800): portrait workshop photos, centre-cropped to 4:5. Only this size:
@@ -22,24 +23,25 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 - `assets/logo.png`: lotus logo, also the favicon and OG image.
 - `assets/autography-wordmark.woff2`: a subset of the licensed Autography font with only the "Sundarakala" glyphs.
   Use it **only** for the wordmark. The full `assets/Autography.otf` is gitignored and must never be committed.
-- `assets/totes/shop/<slug>.jpg` (1200×1500) and `<slug>-640.jpg` (640×800): processed tote photos.
+- `assets/totes/shop/<design>-<bag>-<strap>.jpg` (1200×1500) and `…-640.jpg` (640×800): processed tote photos
+  (Mithila Muse's two keep their older `<design>-<bag>` slugs).
 - `tools/tote_photos.py`: the photo pipeline (see below).
 - `assets/og-totes.jpg`, `assets/og-workshops.jpg` (1200×630): link-preview images (`og:image`) for those pages.
   Each is a 2×2 photo collage with the logo and wordmark in the centre, made by
   `uv run tools/og_collage.py OUT.jpg TL TR BL BR` (photos are centre-cropped). Totes should show available totes
-  (currently Mithila Muse · Cream, Tree of Life · Navy, Mithila Muse · Navy, Fish Pond · Cream). Workshops use
+  (currently mayur-cream-mustard, kali-navy-mustard, rangoli-bloom-navy-blue, tree-of-life-cream-green). Workshops use
   mandala-colour, madhubani-colour-fish, tree-of-life-leaves, madhubani-colour-smile. Regenerate when those
   totes sell out or the photos change. WhatsApp and others cache previews, so a change can take a while to show.
 - `posters/story-*.html` and `.png`: 1080×1920 Instagram/WhatsApp story posters (website launch, workshops).
   The HTML is the source; render with headless Chrome at `--window-size=1080,1920 --allow-file-access-from-files`.
   Keep content out of the top ~230px and bottom ~250px (story UI). The workshops one says "DM us to book", no phone number.
 - SEO: `robots.txt`, `sitemap.xml` (add any new page to it) and, in each page's `<head>`, a `<link rel="canonical">`
-  and a JSON-LD block: `LocalBusiness` on the home page, one `Product` per tote in `totes.html`, one `Course` per
+  and a JSON-LD block: `LocalBusiness` on the home page, one `ProductGroup` per tote design (a variant per colour) in `totes.html`, one `Course` per
   workshop option in `workshops.html`. The JSON-LD repeats names, prices, lengths and availability from the cards,
   so **change both together**. Titles, descriptions and one visible line per page say "Chennai" as well as "Madras":
   people search for Chennai, the brand voice stays Madras. Don't mark testimonials up as reviews.
-- `assets/og-home.jpg`: the home page's link preview, from the same collage tool (mandala-colour, Mithila Muse · Cream,
-  Tree of Life · Navy, madhubani-colour-smile). Keep its two totes in step with `og-totes.jpg`.
+- `assets/og-home.jpg`: the home page's link preview, from the same collage tool (mandala-colour, mayur-cream-mustard,
+  kali-navy-mustard, madhubani-colour-smile). Keep its two totes in step with `og-totes.jpg`.
 - Analytics: GoatCounter (`https://sundarakala.goatcounter.com`). Each page has its `count.js` script tag just
   before `</body>`. Add it to any new page. Posters don't get it.
 - `_config.yml`: keeps `README.md`, `CLAUDE.md`, `DECISIONS.md`, `tools/` and `posters/` off the published site. GitHub Pages runs Jekyll,
@@ -64,47 +66,53 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 
 ## Totes (`totes.html`)
 
-- Price **₹1,499 including shipping** for every tote.
-- Card title format: **`Name · Colour`**. When one design has two cream versions, the strap colour goes into the
-  colour ("Cream & Green").
-- **Two grids:** "Available now" first, then "Sold out". Each is a `<section class="grid">` under an
-  `<h2 class="section-label">`. Within each grid, keep the colours of one design next to each other. The available
-  grid (`.grid.available`) is 4 columns from 900px; the sold-out grid is 3. Match the available grid's column count
-  to the number of available totes, so they fill whole rows.
-- The header's price pill (`<p class="price-note"><b>₹1,499</b> each · shipping included</p>`) goes right after the lede.
-- **When nothing is available:** remove the "Available now" heading and grid and the price pill (keep their CSS),
-  and leave an HTML comment at the top of `<main>` with the grid markup. On the home page, switch the totes callout to
-  its sold-out state (see `index.html` above).
-- **Reserve note:** `<aside class="reserve">` ("We're printing more") sits between the two grids while a new batch is
-  being printed, with a red "Reserve on WhatsApp" button (message: `Hey, I'd like to reserve a tote from the next batch`).
-- **Renaming a tote:** update the `<h2 class="name">`, the image `alt`, **and** the WhatsApp message in that
-  card. The file slug can stay as it is.
+- Price **₹1,499 including shipping** for every tote. The header's price pill
+  (`<p class="price-note"><b>₹1,499</b> each · shipping included</p>`) goes right after the lede.
+- **One card per design** (`<article class="product" id="<design>">`), not one per bag: a design comes in many
+  bag × strap combinations (wave 2 had 63 bags across 15 designs). Cards sit in **two sections**, each an
+  `<h2 class="section-label">` over a `<section class="grid …">`: "New designs" (`.grid.new`: designs new in the latest
+  wave, 3 across from 900px so they show bigger) and "Back again" (`.grid.returning`: every other design, 4 across from
+  900px and 5 from 1100px, with fully sold-out designs last). Both are 2 columns on phones, to keep the page short.
+  Size each grid so its rows fill. When the next wave arrives, move the current new designs into "Back again".
+- Each card has a row of **colour dots**, one `<button class="swatch <bag> <strap>">` per bag, with `data-slug`
+  (the photo slug) and `data-colour` (`Cream, mustard straps`). The dot shows the strap colour above the bag colour;
+  colours are CSS classes in `totes.html` (`.swatch.cream`, `.swatch.mustard`, …). Order: cream bags first, then
+  navy, straps in the order green, blue, pink, red, mustard, black, grey, mauve. JS makes a dot swap the card's photo,
+  colour line and WhatsApp link. The static HTML (photo, `.variant` line, buy link, `aria-pressed="true"`) shows the
+  first dot, for when JS doesn't run.
 - WhatsApp number: `919840288010`. Buy link: `https://wa.me/919840288010?text=<urlencoded>`, with the message
-  `Hey, I'd like to buy the <Name> · <Colour> tote`.
-- **Sold out:** change `<article class="product">` to `<article class="product sold-out">`. CSS adds the diagonal
-  banner, strikes through the price and greys the photo. JS turns the buy button into a disabled "Sold out"
-  label. The lightbox picks it up automatically. Also **move the whole `<article>` into the "Sold out" grid**
-  (the lightbox runs through both grids in DOM order). And set that tote's `availability` to `OutOfStock` in the
-  JSON-LD block in the `<head>`.
-- The lightbox is a native `<dialog>` built from the cards at runtime (photo `href` = full image, plus cloned
-  name, price and buy button). It handles arrows, swipe and Esc, and focus goes back to the card on close.
-  Without JS, the photo link still opens the image.
+  `Hey, I'd like to buy the <Name> tote (<Bag>, <strap> straps)`.
+- **One of each:** every bag is a single piece. **When one sells:** add `sold` to its swatch's class and
+  ` (sold out)` to its `aria-label`, and set that variant's `availability` to `OutOfStock` in the JSON-LD.
+  JS then opens the card on its first colour that isn't sold. A sold dot is crossed out; picking it greys the
+  photo, adds the "Sold out" banner and disables the buy button. When **every** colour of a design is sold, also add
+  `sold-out` to the `<article>` (so it looks right without JS) and move the card to the end of "Back again".
+- **When nothing is available:** put back the reserve note (`<aside class="reserve">`, CSS kept, markup in git
+  history) above the grid if a reprint is coming, drop the price pill, and switch the home page's totes callout to
+  its sold-out state (see `index.html` above).
+- The lightbox is a native `<dialog>`. It opens on the colour showing in the card; its arrows (and swipe, and the
+  arrow keys) step through that design's colours and keep the card in step. Esc closes it and focus goes back to the
+  card. Without JS, the photo link opens the image.
+- JSON-LD: one `ProductGroup` per design (`productGroupID` = the card's `id`), with one `Product` in `hasVariant` per
+  colour. Change both together.
+- **Renaming a design:** update the `<h2 class="name">`, the image `alt`, the static buy link's message, and the
+  JSON-LD names. File slugs can stay as they are.
 
-### Adding a new tote
+### Adding totes
 
-1. Get the raw photo. The first batch was shot top-down on a white marble floor, 960×1280; if new photos differ,
-   check that the background removal still works.
-2. Run from the repo root:
-   `uv run tools/tote_photos.py PHOTO SLUG "Name" "Colour" [...more groups of 4]`
+1. Get the raw photos. Wave 2 was shot top-down on white marble at 3000×4000 (the tool scales them down first).
+2. Write a file with one `PHOTO<TAB>SLUG` line per bag, slug `<design>-<cream|navy>-<strap>` (strap colours are
+   listed in `STRAPS` in the tool; add a new one there **and** a `.swatch.<colour>` rule in `totes.html`). Then run
+   from the repo root:
+   `uv run tools/tote_photos.py --batch FILE` (or `uv run tools/tote_photos.py PHOTO SLUG [PHOTO SLUG ...]`)
    This removes the background (rembg + **BiRefNet**), colour-corrects, centres the tote on a 4:5 canvas tinted
-   with its strap colour, writes both sizes to `assets/totes/shop/`, and prints the card HTML on stdout.
-   The first run downloads a ~1 GB model.
-3. Paste the card into the "Available now" grid, next to its sibling colour if that one is
-   also available. Add a matching `Product` line to the JSON-LD block in the `<head>`. If the number of designs
-   changed, update the design count in the home page's totes callout ("10 designs in cream & navy").
-4. Look at the output image before committing. If a tote has a lot of white close to the floor colour, check
-   the edges at full size.
-5. Don't commit raw photos.
+   with a pale wash of its strap colour, writes both sizes to `assets/totes/shop/`, and prints a swatch `<button>`
+   per photo. The first run downloads a ~1 GB model. 63 photos take about 10 minutes.
+3. Paste the swatches into the design's card (or copy a card for a new design into "New designs"), add the variants to the JSON-LD,
+   and update the design count on the home page's totes callout.
+4. Look at the output images before committing (a contact sheet is quickest). If a tote has a lot of white close
+   to the floor colour, check the edges at full size.
+5. Don't commit raw photos. Delete photo files that no card uses any more.
 
 ## Workshops (`workshops.html`)
 

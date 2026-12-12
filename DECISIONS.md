@@ -7,19 +7,23 @@ that made the change.
 When a decision is reversed or no longer applies, delete its entry (git history keeps it) or replace it with a new,
 dated one. Entries marked **(temporary)** describe a state that should end; check them first when pruning.
 
-## 2026-12-07
+## 2026-12-12
 
-- **(temporary) Every tote is sold out.** The "Available now" heading and grid and the header's price pill were
-  removed from `totes.html`; the page goes from the reserve note straight to the "Sold out" grid. On the home page the
-  totes callout went `dull` ("Sold out · Totes are refilling soon") and moved below the workshops one. When stock is
-  back, decide with the owner which callout goes first.
+- **Tote wave 2: one card per design, with colour dots.** 63 bags across 15 designs, each bag one of a kind
+  (cream or navy, in up to 7 strap colours). One card per bag would have meant a very long page, which the owner
+  flagged; the owner chose a card per design with colour dots over a per-card carousel or a row per design.
+  The grid is 2 columns on phones for the same reason.
+- **The reserve note and the "Sold out" grid were dropped** (the owner's call). Mithila Muse, the only design
+  not in this wave, stays as one greyed-out card at the end.
+- **Six new designs named by Claude as placeholders:** Mayur (full peacock), Peacock Fan (the close-up crop), Rangoli
+  Bloom (red-orange square mandala), Fish Weave (black-and-white fish grid), Ink Tree (black-and-white tree), Twin
+  Peacocks (pair of peacocks on red). The owner may rename them. They sit in a separate "New designs" section above "Back again" (the owner asked to
+  separate new from old), until the next wave.
+- **Smaller buy button:** a compact pill sized to its text instead of a full-width button (the owner asked).
+- **Totes callout back on top** of the home page, above workshops, now that totes are in stock (the owner).
 
 ## 2026-11-30
 
-- **Totes split into "Available now" and "Sold out" grids.** The owner asked for the split. The available grid is
-  4 columns from 900px so the four totes then available sat on one row (the owner asked).
-- **(temporary) "We're printing more" reserve note** between the tote grids, with a "Reserve on WhatsApp" button.
-  Copy drafted by Claude from the owner's note. Remove it once the reprint is in stock.
 - **Workshop lengths:** Madhubani · Colour intensive is 2 days; the Madhubani & Mandala fusion is 3 days (the owner's call).
 - **"Chennai" alongside "Madras"** in titles, descriptions and one visible line per page: people search for Chennai,
   the brand voice stays Madras. Testimonials are deliberately not marked up as reviews.
@@ -42,7 +46,8 @@ dated one. Entries marked **(temporary)** describe a state that should end; chec
 ## 2026-11-16
 
 - **Tote names** (Mithila Muse, Golden Fish, Kali, …) were chosen by Claude as placeholders; the owner may rename them.
-- **Tote photo backdrop:** a pale tint of the strap colour (the owner chose "strap tint").
+- **Tote photo backdrop:** a pale tint of the strap colour (the owner chose "strap tint"). Since wave 2 the tint
+  comes from a fixed colour per strap name, because black, grey and mauve straps fooled the automatic pick.
 - **Background removal uses BiRefNet**: it handles cream canvas on white marble; u2net did not.
 - **Raw photos are not kept** in the repo; the owner deletes them after processing.
 - **Each page is self-contained** (CSS duplicated, not shared): deliberate for a site this small.
