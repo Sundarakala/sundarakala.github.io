@@ -9,6 +9,9 @@ dated one. Entries marked **(temporary)** describe a state that should end; chec
 
 ## 2026-12-12
 
+- **Workshops page uses the artist's own text** (`INFORMATION.md`): the lede now opens with "Draw along with a friend,
+  or find a quiet space to reconnect with your inner child", and a "What to expect" section sits above the cards.
+  Edited down by Claude; the owner may reword it.
 - **Home page uses the artist's own text** (`INFORMATION.md`): her story (banking years, the 2018 leap) as a signed
   "From the founder" note inside the brand card, edited down by Claude. The owner picked this over a letter-style page
   and a three-section page, because a separate "Meet the artist" section made the page feel disjointed. The "Workshops,

@@ -55,7 +55,7 @@
   .wordmark { font-family: 'Autography', cursive; font-weight: 400; color: var(--red); font-size: clamp(40px, 8vw, 60px); line-height: .9; margin-top: 10px; padding-bottom: 6px; }
   h1 { font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 10px 0 0; text-wrap: balance; }
   .divider { width: 54px; height: 2px; background: var(--red); margin: clamp(20px, 3vw, 28px) auto; }
-  .lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.7; color: var(--body); max-width: 580px; margin: 0 auto; }
+  .lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.7; color: var(--body); max-width: 740px; margin: 0 auto; }
 
   /* Photo strip: a swipeable row on phones (the row scrolls, not the page), a 5-column grid from 720px.
      Portrait tiles are 4:5. Landscape group photos (.wide) fill the screen width on phones and span two
@@ -100,6 +100,15 @@
   h2.section-title { font: 600 clamp(24px, 3.6vw, 32px)/1.2 'Spectral', serif; margin: 0; }
   .section-sub { font-size: 16px; line-height: 1.6; color: var(--muted); font-style: italic; margin: 8px auto 0; max-width: 520px; }
   .section-head .divider { margin: 18px auto 0; }
+  .section-sub.wide { max-width: 760px; }
+
+  /* What to expect: three short points on how a session runs */
+  .expect { list-style: none; padding: 0; margin: clamp(24px, 4vw, 36px) 0 0; display: grid; gap: 22px; }
+  @media (min-width: 720px) { .expect { grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 44px); } }
+  .expect li { text-align: center; max-width: 340px; margin: 0 auto; }
+  .expect-num { display: block; font: italic 500 22px/1 'Spectral', serif; color: var(--red); }
+  .expect h3 { font: 600 19px/1.3 'Spectral', serif; margin: 8px 0 0; }
+  .expect p { font-size: 16px; line-height: 1.65; color: var(--body); margin: 6px 0 0; }
 
   /* Workshop cards: one card per art form, with its levels listed inside.
      Phones: everything stacks. From 720px: the art form intro on the left, the levels on the right. */
@@ -265,7 +274,7 @@
     </a>
     <h1>Workshops · Mandala, Madhubani &amp; Tree of Life</h1>
     <div class="divider"></div>
-    <p class="lede">Learn an Indian folk art form from scratch with Prasannavika: its history, its motifs and its techniques. Each workshop is private, for up to three people, and you go home with a finished piece of your own.</p>
+    <p class="lede">Draw along with a friend, or find a quiet space to reconnect with your inner child. Learn an Indian folk art form from scratch with Prasannavika: its history, its motifs and its techniques. Each workshop is private, for up to three people, and you go home with a finished piece of your own.</p>
   </header>
 
   <ul class="photos" aria-label="Photos from past workshops">
@@ -292,6 +301,16 @@
   </ul>
 
   <main>
+    <div class="section-head">
+      <h2 class="section-title">What to expect</h2>
+      <p class="section-sub wide">No experience needed: the workshops are made to help you put pen to paper with confidence.</p>
+      <div class="divider"></div>
+    </div>
+    <ol class="expect">
+      <li><span class="expect-num">i.</span><h3>Draw alongside the artist</h3><p>Prasannavika draws the same piece with you, step by step, so a blank page never feels intimidating.</p></li>
+      <li><span class="expect-num">ii.</span><h3>Made around you</h3><p>Every workshop is tailored to the people in it: your pace, your questions, your piece.</p></li>
+      <li><span class="expect-num">iii.</span><h3>A break from screens</h3><p>A few unhurried hours with pen and paper, like the afternoons you spent drawing as a child.</p></li>
+    </ol>
     <div class="section-head">
       <h2 class="section-title">Choose a workshop</h2>
       <p class="section-sub">Four workshops, two options in each. Pick one and message us on WhatsApp to set a date that suits you.</p>

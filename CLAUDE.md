@@ -115,6 +115,8 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 ## Workshops (`workshops.html`)
 
 - All workshops are private, online or in person (Madras), up to 3 people, 2.5 hours a day.
+- Above the cards, a "What to expect" section: three numbered points in `<ol class="expect">` (drawing alongside the
+  artist, tailored to the group, a break from screens), from the artist's own write-up in `INFORMATION.md`. One column on phones, three from 720px.
 - One card (`<article class="workshop">`) per art form, with the options as rows in `<ul class="levels">`.
   From 720px the card is two columns: the intro on the left, the options on the right. The 4 cards:
   - **Mandala** (Beginner, Intermediate): `class="workshop featured"`, like a SaaS "recommended" plan: a "Most popular" badge on the top edge, a red border with a red offset shadow, and solid red book buttons.
