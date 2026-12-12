@@ -7,11 +7,12 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 ## Files
 
 - `index.html`: landing page. A brand card (logo, wordmark, bio, WhatsApp + Instagram buttons) and
-  two callouts, wrapped in `.callouts`: "Private workshops" (links to `workshops.html`) and the totes one (links to
-  `totes.html`). The totes callout has two states. In stock: tag "Now available", title "Hand-illustrated totes are here",
+  two callouts, wrapped in `.callouts`: the totes one (links to `totes.html`) and "Private workshops" (links to
+  `workshops.html`). The brand card also holds a "From the founder" note (`.note`): Prasannavika's story in the
+  first person, from the artist's own text, signed "— Prasannavika". The totes callout has two states. In stock: tag "Now available", title "Hand-illustrated totes are here",
   sub-line with the design count and price. All sold out: `class="callout dull"` (greyscale thumbs, muted tag and border,
   beige shadow instead of red), "Sold out · Totes are refilling soon". From 1100px `main` becomes two columns: the brand card on the
-  left, the callouts stacked on the right under a small "Offerings" label. Below 1100px everything stacks with
+  left, the callouts stacked on the right under a small "Offerings" label, top-aligned and sticky. Below 1100px everything stacks with
   the callouts above the card (narrower widths made the card's buttons wrap). New offerings go into `.callouts`.
 - `totes.html`: the tote shop. One static card per design with colour dots for its bags, WhatsApp "buy" links,
   sold-out styling, and a `<dialog>` lightbox.
@@ -43,7 +44,7 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   before `</body>`. Add it to any new page.
 - `_config.yml`: keeps `README.md`, `CLAUDE.md`, `DECISIONS.md` and `tools/` off the published site. GitHub Pages runs Jekyll,
   so add any new non-site files to its `exclude` list.
-- `DESIGN_BRIEF.md`, `brief.txt`: brand and design brief plus the About text. **Gitignored** and local only;
+- `DESIGN_BRIEF.md`, `brief.txt`, `INFORMATION.md`: brand and design brief, the About text, and the artist's own write-up of the studio, herself and each offering. **Gitignored** and local only;
   read them for tone and brand context.
 - `DECISIONS.md`: dated log of decisions (who made them, why) and of temporary states such as "everything is
   sold out". This file says how things are and how to change them; put the why and anything time-bound there,

@@ -9,6 +9,11 @@ dated one. Entries marked **(temporary)** describe a state that should end; chec
 
 ## 2026-12-12
 
+- **Home page uses the artist's own text** (`INFORMATION.md`): her story (banking years, the 2018 leap) as a signed
+  "From the founder" note inside the brand card, edited down by Claude. The owner picked this over a letter-style page
+  and a three-section page, because a separate "Meet the artist" section made the page feel disjointed. The "Workshops,
+  commissions, prints & merch — just say hello" line was dropped with it. Art therapy is left out until the owner says it can be public.
+- **No commissions callout on the home page yet** (the owner): commissions and prints will be worked on later.
 - **Tote wave 2: one card per design, with colour dots.** 63 bags across 15 designs, each bag one of a kind
   (cream or navy, in up to 7 strap colours). One card per bag would have meant a very long page, which the owner
   flagged; the owner chose a card per design with colour dots over a per-card carousel or a row per design.

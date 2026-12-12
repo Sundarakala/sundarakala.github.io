@@ -86,10 +86,10 @@
   @media (min-width: 1100px) {
     main {
       display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 420px); grid-template-areas: "card offers";
-      justify-content: center; align-items: center; column-gap: clamp(32px, 4vw, 56px);
+      justify-content: center; align-items: start; column-gap: clamp(32px, 4vw, 56px);
     }
     .card { grid-area: card; }
-    .callouts { grid-area: offers; max-width: none; gap: 22px; }
+    .callouts { grid-area: offers; max-width: none; gap: 22px; position: sticky; top: 40px; }
     .callouts .callout-go-label { display: none; }
     .offerings-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0 0 -6px; }
   }
@@ -127,7 +127,11 @@
   .eyebrow { font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: clamp(10px, 1.6vw, 14px) 0 0; }
   .divider { width: 54px; height: 2px; background: var(--red); margin: clamp(22px, 3vw, 30px) auto; }
   .bio { font-size: clamp(16px, 2vw, 19px); line-height: 1.7; color: var(--body); margin: 0 auto; max-width: 500px; }
-  .aside { font-style: italic; font-size: clamp(15px, 1.8vw, 17px); line-height: 1.6; color: var(--muted); margin: 16px auto 0; max-width: 500px; }
+  /* The founder's note: Prasannavika's story, inside the brand card, signed */
+  .note { margin: clamp(28px, 4vw, 36px) auto 0; max-width: 500px; padding-top: clamp(24px, 3.5vw, 32px); border-top: 1px dashed #cdbfae; text-align: left; }
+  .note-label { font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0; text-align: center; }
+  .note p.story { font-size: clamp(15px, 1.9vw, 17px); line-height: 1.7; color: var(--body); margin: 14px 0 0; }
+  .note .sign { font-style: italic; font-size: 16px; color: var(--muted); text-align: right; margin: 12px 0 0; }
 
   .links { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 340px; margin: clamp(28px, 4vw, 38px) auto 0; }
   @media (min-width: 560px) { .links { flex-direction: row; max-width: none; justify-content: center; } }
@@ -144,6 +148,7 @@
   .btn-ig:hover { color: var(--red); border-color: var(--red); }
   .btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
   .handle { font: 500 13px/1 'Spectral', serif; letter-spacing: .04em; color: var(--muted); margin: 18px 0 0; }
+
 
   footer p { font-size: 12px; line-height: 1.4; color: var(--muted); text-align: center; margin: 0; padding: 18px 16px; }
 </style>
@@ -183,6 +188,7 @@
       </span>
       <span class="callout-go"><span class="callout-go-label">See workshops </span>→</span>
     </a>
+
     </div>
 
     <div class="card">
@@ -191,8 +197,14 @@
       <p class="eyebrow">Indian folk art · from Madras</p>
       <div class="divider"></div>
 
-      <p class="bio">Born in Madras (Chennai) in 2018, Sundarakala is an art studio rooted in love for India’s illustrative folk art forms — intricate mandalas and Mithila painting. Run by artist &amp; founder Prasannavika, every piece begins as a careful, hand-drawn illustration.</p>
-      <p class="aside">Workshops, commissions, prints &amp; merch — just say hello.</p>
+      <p class="bio">Born in Madras (Chennai) in 2018, Sundarakala is an art studio rooted in love for India’s illustrative folk art forms: intricate mandalas and Mithila painting. Every piece begins as a careful, hand-drawn illustration.</p>
+
+      <div class="note">
+        <p class="note-label">From the founder</p>
+        <p class="story">I spent seven years in banking before taking a leap of faith in 2018 to follow my true calling. My heart lies in the intricate beauty of mandalas and the vibrant storytelling of Madhubani painting.</p>
+        <p class="story">Beyond my own studio, my greatest joy is helping others find their creative voice, and the confidence to draw and paint for themselves.</p>
+        <p class="sign">— Prasannavika</p>
+      </div>
 
       <div class="links">
         <a class="btn btn-wa" href="https://wa.me/919840288010" target="_blank" rel="noopener">
@@ -207,6 +219,7 @@
       <p class="handle">@sundarakala</p>
     </div>
   </main>
+
 
   <footer>
     <div class="rule-ticks"></div>
