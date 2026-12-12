@@ -32,9 +32,6 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   (currently mayur-cream-mustard, kali-navy-mustard, rangoli-bloom-navy-blue, tree-of-life-cream-green). Workshops use
   mandala-colour, madhubani-colour-fish, tree-of-life-leaves, madhubani-colour-smile. Regenerate when those
   totes sell out or the photos change. WhatsApp and others cache previews, so a change can take a while to show.
-- `posters/story-*.html` and `.png`: 1080×1920 Instagram/WhatsApp story posters (website launch, workshops).
-  The HTML is the source; render with headless Chrome at `--window-size=1080,1920 --allow-file-access-from-files`.
-  Keep content out of the top ~230px and bottom ~250px (story UI). The workshops one says "DM us to book", no phone number.
 - SEO: `robots.txt`, `sitemap.xml` (add any new page to it) and, in each page's `<head>`, a `<link rel="canonical">`
   and a JSON-LD block: `LocalBusiness` on the home page, one `ProductGroup` per tote design (a variant per colour) in `totes.html`, one `Course` per
   workshop option in `workshops.html`. The JSON-LD repeats names, prices, lengths and availability from the cards,
@@ -43,8 +40,8 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
 - `assets/og-home.jpg`: the home page's link preview, from the same collage tool (mandala-colour, mayur-cream-mustard,
   kali-navy-mustard, madhubani-colour-smile). Keep its two totes in step with `og-totes.jpg`.
 - Analytics: GoatCounter (`https://sundarakala.goatcounter.com`). Each page has its `count.js` script tag just
-  before `</body>`. Add it to any new page. Posters don't get it.
-- `_config.yml`: keeps `README.md`, `CLAUDE.md`, `DECISIONS.md`, `tools/` and `posters/` off the published site. GitHub Pages runs Jekyll,
+  before `</body>`. Add it to any new page.
+- `_config.yml`: keeps `README.md`, `CLAUDE.md`, `DECISIONS.md` and `tools/` off the published site. GitHub Pages runs Jekyll,
   so add any new non-site files to its `exclude` list.
 - `DESIGN_BRIEF.md`, `brief.txt`: brand and design brief plus the About text. **Gitignored** and local only;
   read them for tone and brand context.
