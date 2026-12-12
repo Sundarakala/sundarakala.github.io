@@ -2,5 +2,6 @@
 exclude:
   - README.md
   - CLAUDE.md
+  - DECISIONS.md
   - tools
   - posters
