@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commissioned folk art, nameplates &amp; prints in Chennai · Sundarakala</title>
+<meta name="description" content="Original Madhubani and mandala paintings made to order, hand-painted nameplates and prints from ₹700, by artist Prasannavika in Chennai (Madras). Enquire on WhatsApp.">
+<link rel="canonical" href="https://sundarakala.com/commissions.html">
+<meta property="og:title" content="Commissioned folk art, nameplates &amp; prints in Chennai · Sundarakala">
+<meta property="og:description" content="Original Madhubani and mandala paintings made to order, hand-painted nameplates and prints by Prasannavika, from Madras.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sundarakala.com/commissions.html">
+<meta property="og:image" content="https://sundarakala.com/assets/og-commissions.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Structured data for search engines: one Service per offering. Keep the prints price range in step with the page. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type": "Service", "name": "Commissioned original artwork", "serviceType": "Custom hand-painted art", "description": "Original Madhubani and mandala paintings made to order: theme, colour palette and frame chosen with you.", "provider": {"@type": "LocalBusiness", "@id": "https://sundarakala.com/#studio", "name": "Sundarakala", "url": "https://sundarakala.com/"}, "areaServed": "India", "url": "https://sundarakala.com/commissions.html#originals"},
+{"@type": "Service", "name": "Hand-painted nameplates", "serviceType": "Custom nameplate", "description": "Completely hand-drawn and hand-painted nameplates in Indian folk art styles, made to order.", "provider": {"@type": "LocalBusiness", "@id": "https://sundarakala.com/#studio", "name": "Sundarakala", "url": "https://sundarakala.com/"}, "areaServed": "India", "url": "https://sundarakala.com/commissions.html#nameplates"},
+{"@type": "Service", "name": "Art prints", "serviceType": "Art prints", "description": "High-quality prints of Prasannavika's original handmade Madhubani and mandala illustrations.", "provider": {"@type": "LocalBusiness", "@id": "https://sundarakala.com/#studio", "name": "Sundarakala", "url": "https://sundarakala.com/"}, "areaServed": "India", "url": "https://sundarakala.com/commissions.html#prints", "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 700, "maxPrice": 3000, "priceCurrency": "INR"}}}
+]}
+</script>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Autography'; src: url('assets/autography-wordmark.woff2') format('woff2'); font-display: swap; }
+  :root {
+    --cream: #FBF6EE;
+    --card: #FDFAF3;
+    --ink: #1a1310;
+    --body: #4a3d33;
+    --muted: #6b5d4d;
+    --red: #C00A0D;
+    --red-dark: #AC0A0D;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Spectral', serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  .rule-red { height: 2px; background: var(--red); }
+  .rule-ticks { height: 7px; background-image: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 8px); opacity: .4; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  header { text-align: center; padding: clamp(36px, 6vw, 64px) 0 0; }
+  .home { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; }
+  .logo { width: clamp(52px, 8vw, 68px); height: auto; }
+  .wordmark { font-family: 'Autography', cursive; font-weight: 400; color: var(--red); font-size: clamp(40px, 8vw, 60px); line-height: .9; margin-top: 10px; padding-bottom: 6px; }
+  h1 { font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 10px 0 0; text-wrap: balance; }
+  .divider { width: 54px; height: 2px; background: var(--red); margin: clamp(20px, 3vw, 28px) auto; }
+  .lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.7; color: var(--body); max-width: 740px; margin: 0 auto; }
+
+  /* Owners with their pieces: a swipeable row on phones, a 5-column grid from 720px (same as the workshops photo strip) */
+  .photos {
+    display: flex; gap: 12px;
+    margin: clamp(32px, 5vw, 48px) -16px 0; padding: 6px 16px 14px; list-style: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .photos::-webkit-scrollbar { display: none; }
+  .photos li { flex: 0 0 62%; border: 1.5px solid var(--ink); background: var(--card); scroll-snap-align: start; }
+  .photos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .swipe-hint { text-align: center; font: italic 14px/1.4 'Spectral', serif; color: var(--muted); margin: 2px 0 0; }
+  @media (min-width: 720px) {
+    .photos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin: clamp(32px, 5vw, 48px) 0 0; padding: 0; overflow: visible; }
+    .photos li:nth-child(odd) { transform: rotate(-1.2deg); }
+    .photos li:nth-child(even) { transform: rotate(1.2deg) translateY(8px); }
+    .swipe-hint { display: none; }
+  }
+
+  /* The three offerings, as a bar of jump links (same look as the workshops facts bar) */
+  .offers { display: grid; grid-template-columns: 1fr; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; list-style: none; border: 1.5px solid var(--ink); background: var(--card); }
+  @media (min-width: 720px) { .offers { grid-template-columns: repeat(3, 1fr); } }
+  .offers li + li { border-top: 1.5px solid var(--ink); }
+  @media (min-width: 720px) { .offers li + li { border-top: 0; border-left: 1.5px solid var(--ink); } }
+  .offers a { display: block; padding: 16px 14px 15px; text-align: center; color: inherit; text-decoration: none; transition: background .15s; }
+  .offers a:hover { background: var(--cream); }
+  .offers a:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+  .offer-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+  .offer-value { display: block; font: 600 clamp(16px, 2vw, 18px)/1.3 'Spectral', serif; margin-top: 6px; }
+  .offer-value::after { content: " ↓"; color: var(--red); }
+  .offer-note { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+
+  /* Section headings */
+  section { scroll-margin-top: 16px; }
+  .section-head { text-align: center; margin: clamp(48px, 7vw, 80px) 0 0; }
+  h2.section-title { font: 600 clamp(24px, 3.6vw, 32px)/1.2 'Spectral', serif; margin: 0; }
+  .section-sub { font-size: 16px; line-height: 1.6; color: var(--muted); font-style: italic; margin: 8px auto 0; max-width: 620px; }
+  .section-head .divider { margin: 18px auto 0; }
+  .text { font-size: 17px; line-height: 1.7; color: var(--body); max-width: 680px; margin: clamp(20px, 3vw, 28px) auto 0; text-align: center; }
+
+  /* How a commission comes together: three numbered points (as "What to expect" on the workshops page) */
+  .expect { list-style: none; padding: 0; margin: clamp(24px, 4vw, 36px) 0 0; display: grid; gap: 22px; }
+  @media (min-width: 720px) { .expect { grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 44px); } }
+  .expect li { text-align: center; max-width: 340px; margin: 0 auto; }
+  .expect-num { display: block; font: italic 500 22px/1 'Spectral', serif; color: var(--red); }
+  .expect h3 { font: 600 19px/1.3 'Spectral', serif; margin: 8px 0 0; }
+  .expect p { font-size: 16px; line-height: 1.65; color: var(--body); margin: 6px 0 0; }
+
+  /* Gallery: each piece sits whole (never cropped) on a square card "mat", with a soft shadow that follows the
+     painting itself. 2 across on phones, 3 from 720px, 4 from 980px: 12 pieces fill every row. */
+  .gallery { list-style: none; margin: clamp(28px, 4vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+  @media (min-width: 720px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: 30px 22px; } }
+  @media (min-width: 980px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+  .gallery figure { margin: 0; }
+  .gallery a { display: block; position: relative; aspect-ratio: 1; background: var(--card); border: 1.5px solid var(--ink); cursor: zoom-in; }
+  .gallery a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .gallery img {
+    position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(26, 19, 16, .22)); transition: transform .2s;
+  }
+  .gallery a:hover img { transform: scale(1.03); }
+  .gallery figcaption { margin: 10px 2px 0; font: 600 15px/1.3 'Spectral', serif; }
+  .gallery figcaption span { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  /* Nameplates: three landscape pieces. Phones: the first full width, the other two side by side. */
+  .gallery.plates a { aspect-ratio: 4/3; }
+  .gallery.plates img { inset: 7%; width: 86%; height: 86%; }
+  .gallery.plates li:first-child { grid-column: 1 / -1; }
+  @media (min-width: 720px) { .gallery.plates li:first-child { grid-column: auto; } }
+  @media (min-width: 980px) { .gallery.plates { grid-template-columns: repeat(3, 1fr); } }
+
+  .cta { text-align: center; margin: clamp(28px, 4vw, 40px) 0 0; }
+  .btn-wa {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 26px; border-radius: 999px; background: var(--red); color: var(--cream); text-decoration: none;
+    font: 600 15px/1 'Spectral', serif; letter-spacing: .03em; box-shadow: 0 8px 22px rgba(192, 10, 13, .28);
+    transition: background .15s;
+  }
+  .btn-wa:hover { background: var(--red-dark); }
+  .btn-wa:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .cta-note { font: italic 14px/1.5 'Spectral', serif; color: var(--muted); margin: 12px 0 0; }
+
+  /* Prints: inverted to the deep maroon of the workshops' corporate callout, with the price range */
+  .prints {
+    margin: clamp(48px, 7vw, 80px) 0 0; padding: 30px 22px; text-align: center;
+    background: #7A0608; color: var(--cream); border: 1.5px solid #7A0608;
+  }
+  .prints-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: rgba(251, 246, 238, .8); }
+  .prints h2 { font: 600 clamp(24px, 3.6vw, 32px)/1.2 'Spectral', serif; margin: 8px 0 0; }
+  .prints p { font-size: 16px; line-height: 1.7; color: rgba(251, 246, 238, .92); margin: 12px 0 0; }
+  .prints-price { display: block; font: 600 clamp(22px, 3vw, 26px)/1.2 'Spectral', serif; margin: 4px 0 0; }
+  .prints-price-label { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: rgba(251, 246, 238, .8); }
+  .prints .book {
+    display: inline-flex; align-items: center; justify-content: center; margin: 18px 0 0; padding: 12px 20px; border-radius: 999px;
+    background: var(--cream); border: 1.5px solid var(--cream); color: var(--red); text-decoration: none;
+    font: 600 14px/1 'Spectral', serif; letter-spacing: .03em; transition: background .15s, color .15s;
+  }
+  .prints .book:hover { background: var(--card); color: var(--red-dark); }
+  .prints .book:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  @media (min-width: 720px) {
+    .prints { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; text-align: left; padding: 34px 36px; }
+    .prints-side { text-align: center; padding-left: 36px; border-left: 1px solid rgba(251, 246, 238, .35); }
+  }
+  @media (max-width: 719px) { .prints-side { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(251, 246, 238, .35); } }
+
+  /* Lightbox (same look as the totes and workshops pages). Arrows step through one gallery's pieces. */
+  .lightbox {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    background: var(--cream); color: var(--ink);
+  }
+  .lightbox:focus { outline: none; }
+  .lightbox::backdrop { background: rgba(26, 19, 16, .35); }
+  .lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; animation: lb-in .18s ease-out; }
+  @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+  .lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 56px 16px 20px; max-width: 100%; }
+  .lb-img { display: block; width: auto; height: auto; max-width: min(92vw, 1000px); max-height: calc(100dvh - 170px); object-fit: contain; border: 1.5px solid var(--ink); background: var(--card); }
+  .lb-caption { font: 600 19px/1.3 'Spectral', serif; text-align: center; }
+  .lb-caption small { display: block; font: 500 11px/1.4 'Spectral', serif; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  .lb-count { font: 500 11px/1 'Spectral', serif; letter-spacing: .24em; color: var(--muted); position: absolute; top: 24px; left: 50%; transform: translateX(-50%); margin: 0; }
+  .lb-btn {
+    position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+    border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; padding: 0;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .lb-btn:hover { background: var(--red); border-color: var(--red); color: var(--cream); }
+  .lb-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .lb-btn[hidden] { display: none; }
+  .lb-close { top: 12px; right: 12px; }
+  .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); }
+  .lb-prev { left: clamp(8px, 3vw, 32px); }
+  .lb-next { right: clamp(8px, 3vw, 32px); }
+  @media (max-width: 760px) {
+    .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; }
+    .lb-figure { padding-bottom: 76px; }
+    .lb-img { max-height: calc(100dvh - 230px); }
+  }
+  html.lb-lock { overflow: hidden; }
+
+  /* Closing */
+  .closing { text-align: center; margin: clamp(48px, 7vw, 80px) auto 0; max-width: 560px; }
+  .closing p { font-size: clamp(16px, 2vw, 18px); line-height: 1.7; color: var(--body); margin: 0 0 22px; }
+
+  footer { margin-top: clamp(48px, 7vw, 80px); }
+  footer p { font-size: 12px; line-height: 1.4; color: var(--muted); text-align: center; margin: 0; padding: 18px 16px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="rule-red"></div>
+<div class="rule-ticks"></div>
+<div class="wrap">
+  <header>
+    <a class="home" href="./" aria-label="Sundarakala home">
+      <img class="logo" src="assets/logo.png" alt="" width="68" height="68">
+      <span class="wordmark">Sundarakala</span>
+    </a>
+    <h1>Commissions · Original art, nameplates &amp; prints</h1>
+    <div class="divider"></div>
+    <p class="lede">A piece of art that truly belongs in your home. Prasannavika paints original Madhubani and mandala pieces to order, from her studio in Madras (Chennai): for your own walls, for your front door, or as a gift for someone who loves handmade art.</p>
+  </header>
+
+  <ul class="photos" aria-label="People with the pieces they commissioned">
+    <li><img src="assets/commissions/owner-breathe-640.jpg" alt="A smiling woman holding her framed floral mandala, Breathe" width="640" height="800"></li>
+    <li><img src="assets/commissions/owner-tree-640.jpg" alt="A woman holding her framed Madhubani Tree of Life" width="640" height="800"></li>
+    <li><img src="assets/commissions/owner-cafe-640.jpg" alt="A woman holding her framed café-scene nameplate, with cats, plants and a bicycle" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/commissions/owner-nameplate-640.jpg" alt="A woman smiling down at her framed floral nameplate" width="640" height="800" loading="lazy"></li>
+    <li><img src="assets/commissions/owner-tree-fish-640.jpg" alt="A framed Tree of Life with fish, held up by its new owner" width="640" height="800" loading="lazy"></li>
+  </ul>
+  <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+
+  <ul class="offers">
+    <li><a href="#originals"><span class="offer-label">Made to order</span><span class="offer-value">Original artworks</span><span class="offer-note">for your home, or as a gift</span></a></li>
+    <li><a href="#nameplates"><span class="offer-label">For your door</span><span class="offer-value">Hand-painted nameplates</span><span class="offer-note">drawn and painted by hand</span></a></li>
+    <li><a href="#prints"><span class="offer-label">For every budget</span><span class="offer-value">Prints</span><span class="offer-note">from ₹700</span></a></li>
+  </ul>
+
+  <main>
+    <section id="originals" aria-labelledby="originals-title">
+      <div class="section-head">
+        <h2 class="section-title" id="originals-title">Original artworks</h2>
+        <p class="section-sub">Every commissioned piece is deeply personal, and made to tell a story.</p>
+        <div class="divider"></div>
+      </div>
+      <p class="text">Whether it’s for your own living space or a surprise for an art-loving friend, every detail is chosen with you. The goal is simple: a timeless piece that brings you joy every single time you look at it.</p>
+      <ol class="expect">
+        <li><span class="expect-num">i.</span><h3>The theme</h3><p>It starts with a conversation: the story you want to tell, the motifs you love, and the room it’s for.</p></li>
+        <li><span class="expect-num">ii.</span><h3>The colours</h3><p>A palette picked to suit the piece, and the walls it will live on.</p></li>
+        <li><span class="expect-num">iii.</span><h3>The frame</h3><p>A frame that complements your space, so the finished piece feels at home from the day it arrives.</p></li>
+      </ol>
+
+      <ul class="gallery" data-label="Original artwork" aria-label="Commissioned original artworks">
+        <li><figure><a href="assets/commissions/tree-pond-1600.jpg"><img src="assets/commissions/tree-pond-640.jpg" width="640" height="912" loading="lazy" alt="A Madhubani Tree of Life with red branches full of birds, rising from a blue pond of fish, in a lotus border"></a><figcaption>Tree of Life over a pond<span>Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/tat-tvam-asi-1600.jpg"><img src="assets/commissions/tat-tvam-asi-640.jpg" width="640" height="626" loading="lazy" alt="A many-ringed mandala on turquoise, with the Sanskrit words Tat Tvam Asi at its yellow centre"></a><figcaption>Tat Tvam Asi<span>Mandala</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/kali-1600.jpg"><img src="assets/commissions/kali-640.jpg" width="640" height="459" loading="lazy" alt="Kali with a red tongue and flowing black hair, on a bright yellow ground"></a><figcaption>Kali<span>Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/chakra-tree-1600.jpg"><img src="assets/commissions/chakra-tree-640.jpg" width="640" height="889" loading="lazy" alt="Seven chakra symbols climbing a trunk through dense green foliage full of small birds"></a><figcaption>Chakra tree<span>Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/kalash-shankh-1600.jpg"><img src="assets/commissions/kalash-shankh-640.jpg" width="640" height="468" loading="lazy" alt="A kalash and a conch at the centre of pink, teal and orange patterned rings"></a><figcaption>Kalash &amp; shankh<span>Mandala &amp; Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/golden-tree-1600.jpg"><img src="assets/commissions/golden-tree-640.jpg" width="640" height="892" loading="lazy" alt="A Tree of Life with a deep blue canopy above a patterned mound, on an orange ground with lotus plants"></a><figcaption>Tree of Life on orange<span>Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/breathe-1600.jpg"><img src="assets/commissions/breathe-640.jpg" width="640" height="480" loading="lazy" alt="The word Breathe in a pink circle, inside a ring of hand-painted flowers and leaves"></a><figcaption>Breathe<span>Floral mandala</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/twin-circles-1600.jpg"><img src="assets/commissions/twin-circles-640.jpg" width="640" height="450" loading="lazy" alt="Two patterned circles side by side in pink, orange and turquoise, each with a curled Madhubani figure at its centre"></a><figcaption>Twin circles<span>Mandala &amp; Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/banyan-1600.jpg"><img src="assets/commissions/banyan-640.jpg" width="640" height="897" loading="lazy" alt="A great tree with a dense teal canopy and roots hanging down beside its trunk, on pale pink"></a><figcaption>Banyan<span>Line work &amp; colour</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/parrots-1600.jpg"><img src="assets/commissions/parrots-640.jpg" width="640" height="465" loading="lazy" alt="Two orange and green parrots among black branches and dotted green leaves"></a><figcaption>Parrots<span>Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/city-cats-1600.jpg"><img src="assets/commissions/city-cats-640.jpg" width="640" height="497" loading="lazy" alt="Two cats by a black-and-white building and potted plants, in a blue border of fish"></a><figcaption>City cats<span>Madhubani</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/veena-1600.jpg"><img src="assets/commissions/veena-640.jpg" width="640" height="480" loading="lazy" alt="A close-up of a Madhubani woman playing the veena, in yellow and black on pink"></a><figcaption>The veena player<span>Madhubani</span></figcaption></figure></li>
+      </ul>
+
+      <div class="cta">
+        <a class="btn-wa" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20commission%20an%20original%20artwork" target="_blank" rel="noopener">Commission an artwork</a>
+        <p class="cta-note">Tell us what you have in mind, and where it will hang.</p>
+      </div>
+    </section>
+
+    <section id="nameplates" aria-labelledby="nameplates-title">
+      <div class="section-head">
+        <h2 class="section-title" id="nameplates-title">Hand-painted nameplates</h2>
+        <p class="section-sub">A beautiful, artistic first impression at your doorstep.</p>
+        <div class="divider"></div>
+      </div>
+      <p class="text">Sundarakala is well loved for its intricate nameplates, drawn and painted completely by hand. They carry the names of your family, and much more: they give your guests a hint of the home they’re stepping into, one that values and celebrates handmade art.</p>
+
+      <ul class="gallery plates" data-label="Nameplate" aria-label="Hand-painted nameplates">
+        <li><figure><a href="assets/commissions/nameplate-cafe-1600.jpg"><img src="assets/commissions/nameplate-cafe-640.jpg" width="640" height="468" loading="lazy" alt="A framed nameplate in a café scene: hanging plants, string lights, cats, coffee and a bicycle carrying the names"></a><figcaption>The café<span>With the family’s cats</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/nameplate-floral-1600.jpg"><img src="assets/commissions/nameplate-floral-640.jpg" width="640" height="444" loading="lazy" alt="A framed nameplate: two names in a blue panel, surrounded by yellow, pink and purple flowers"></a><figcaption>In bloom<span>Floral</span></figcaption></figure></li>
+        <li><figure><a href="assets/commissions/nameplate-cats-1600.jpg"><img src="assets/commissions/nameplate-cats-640.jpg" width="640" height="475" loading="lazy" alt="A nameplate on orange stripes, with two names above two painted cats and their nicknames"></a><figcaption>Two cats<span>For the pets, too</span></figcaption></figure></li>
+      </ul>
+
+      <div class="cta">
+        <a class="btn-wa" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20a%20hand-painted%20nameplate" target="_blank" rel="noopener">Ask about a nameplate</a>
+      </div>
+    </section>
+
+    <section id="prints" class="prints" aria-labelledby="prints-title">
+      <div>
+        <span class="prints-label">Art for everyone</span>
+        <h2 id="prints-title">Prints of original illustrations</h2>
+        <p>Art should never be a luxury. Alongside commissioned originals, Sundarakala offers high-quality prints of Prasannavika’s handmade illustrations, made to capture the intricate detail of the originals, so anyone who loves handmade art can own a piece, or gift one.</p>
+      </div>
+      <div class="prints-side">
+        <span class="prints-price-label">Prints from</span>
+        <span class="prints-price">₹700 – ₹3,000</span>
+        <a class="book" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20see%20the%20current%20prints%20catalog" target="_blank" rel="noopener">See the catalog</a>
+      </div>
+    </section>
+
+    <div class="closing">
+      <p>Have an idea, a wall, or a person in mind? Say hello and we’ll work it out together.</p>
+      <a class="btn-wa" href="https://wa.me/919840288010?text=Hey%2C%20I%27d%20like%20to%20know%20more%20about%20commissions" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="rule-ticks"></div>
+  <div class="rule-red"></div>
+  <p>© 2026 <a href="./">Sundarakala</a> · Indian folk art, from Madras</p>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Artwork" tabindex="-1">
+  <p class="lb-count" aria-live="polite"></p>
+  <figure class="lb-figure">
+    <img class="lb-img" alt="">
+    <figcaption class="lb-caption"></figcaption>
+  </figure>
+  <button class="lb-btn lb-close" type="button" aria-label="Close">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next photo">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<script>
+  // Lightbox for the galleries. Each gallery is its own set: the arrows (and swipe, and the arrow keys)
+  // step through that gallery's pieces only. Without JS, the links open the large image.
+  (function () {
+    var lb = document.getElementById('lightbox');
+    if (!lb || typeof lb.showModal !== 'function') return;
+    var img = lb.querySelector('.lb-img'), fig = lb.querySelector('.lb-figure');
+    var cap = lb.querySelector('.lb-caption'), count = lb.querySelector('.lb-count');
+    var links = [], current = 0, label = '';
+
+    function show(i) {
+      current = (i + links.length) % links.length;
+      var a = links[current];
+      img.src = a.getAttribute('href');
+      img.alt = a.querySelector('img').alt;
+      var small = document.createElement('small');
+      small.textContent = label;
+      cap.textContent = '';
+      cap.appendChild(small);
+      cap.appendChild(document.createTextNode(a.parentNode.querySelector('figcaption').firstChild.textContent));
+      count.textContent = (current + 1) + ' / ' + links.length;
+      var multi = links.length > 1;
+      lb.querySelector('.lb-prev').hidden = !multi;
+      lb.querySelector('.lb-next').hidden = !multi;
+      [current - 1, current + 1].forEach(function (n) {
+        new Image().src = links[(n + links.length) % links.length].getAttribute('href');
+      });
+    }
+
+    document.querySelectorAll('.gallery').forEach(function (set) {
+      var setLinks = Array.prototype.slice.call(set.querySelectorAll('a'));
+      var setLabel = set.getAttribute('data-label');
+      setLinks.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          links = setLinks; label = setLabel;
+          show(i);
+          document.documentElement.classList.add('lb-lock');
+          lb.showModal();
+          lb.focus();
+        });
+      });
+    });
+
+    lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+    lb.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+    lb.addEventListener('close', function () {
+      document.documentElement.classList.remove('lb-lock');
+      if (links[current]) links[current].focus();
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === fig) lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+  })();
+</script>
+<script data-goatcounter="https://sundarakala.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

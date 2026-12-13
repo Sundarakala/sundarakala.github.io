@@ -16,6 +16,10 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   the callouts above the card (narrower widths made the card's buttons wrap). New offerings go into `.callouts`.
 - `totes.html`: the tote shop. One static card per design with colour dots for its bags, WhatsApp "buy" links,
   sold-out styling, and a `<dialog>` lightbox.
+- `commissions.html`: commissioned work. A strip of 5 photos of owners holding their pieces, a 3-cell bar of jump links,
+  then "Original artworks" (three numbered points: theme, colours, frame, and a gallery of 12), "Hand-painted
+  nameplates" (3), and "Prints" as a maroon callout like the workshops' corporate one (₹700 – ₹3,000, catalog on
+  WhatsApp). See "Commissions" below. Not linked from the home page or in `sitemap.xml` yet: the artist is reviewing it.
 - `workshops.html`: workshop listing (4 cards, one per art form, each with two options and their own WhatsApp "Book" links),
   a photo strip and testimonials.
 - `assets/workshops/<slug>-640.jpg` (640×800): portrait workshop photos, centre-cropped to 4:5. Only this size:
@@ -151,6 +155,20 @@ plain HTML files with inline CSS and a little inline JS. Pushing to `master` dep
   at the same height as the portraits. The grid has 3 rows of 5 units, with one wide tile per row in a zigzag
   (columns 2–3, 4–5, 2–3). Keep the art forms mixed. One person can be in more than one photo if the photos come
   from different workshops. Don't use two photos of the same person from the same workshop.
+
+## Commissions (`commissions.html`)
+
+- Gallery tiles are square cards (4:3 for nameplates) with the painting shown whole (`object-fit: contain`) and a
+  `drop-shadow` that follows the painting. 2 / 3 / 4 across (12 pieces fill every row); nameplates 3 across from 720px.
+  Keep the gallery count a multiple of 12, or check the rows. Each gallery is its own lightbox set (`data-label`
+  gives the caption's small label; the title is the first text of the `<figcaption>`).
+- Files: `assets/commissions/<slug>-640.jpg` (640px wide, natural aspect, cropped to the paper) and `<slug>-1600.jpg`
+  (long edge up to 1600px: some sources are smaller) for the lightbox; owner photos `owner-<slug>-640.jpg` (640×800).
+  Crop away the table or bedsheet around the paper. Raw photos go in `commission-images/` (gitignored).
+- WhatsApp messages: `Hey, I'd like to commission an original artwork`, `Hey, I'd like a hand-painted nameplate`,
+  `Hey, I'd like to see the current prints catalog`, `Hey, I'd like to know more about commissions`.
+- JSON-LD: one `Service` per offering; the prints one carries the price range. Change both together.
+- `assets/og-commissions.jpg`: kali, nameplate-cafe, kalash-shankh, parrots.
 
 ## Working conventions
 

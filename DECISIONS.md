@@ -7,6 +7,18 @@ that made the change.
 When a decision is reversed or no longer applies, delete its entry (git history keeps it) or replace it with a new,
 dated one. Entries marked **(temporary)** describe a state that should end; check them first when pruning.
 
+
+## 2026-12-13
+
+- **Commissions page** built from the artist's write-up and her photos (35 sent; 12 originals, 3 nameplates and 5
+  photos of owners used). Left out: the Great Wave copies (not folk art), the Frida close-up, duplicate shots.
+- **Piece titles and style labels** ("Banyan", "Twin circles", "City cats", "The café", …) were chosen by Claude as
+  placeholders; the owner may rename them.
+- **No prices for originals or nameplates**: the artist gave none. Prints are ₹700 – ₹3,000 (her figures), with no
+  print photos yet.
+- **Unlisted until the artist approves**: not linked from the home page and not in the sitemap. Once approved, add a
+  "Commissions" callout to `.callouts` on the home page and the page to `sitemap.xml`.
+- **Owner photos and names on nameplates** are shown as the artist sent them; confirm the people are happy to be on the site.
 ## 2026-12-12
 
 - **Workshops page uses the artist's own text** (`INFORMATION.md`): the lede now opens with "Draw along with a friend,
